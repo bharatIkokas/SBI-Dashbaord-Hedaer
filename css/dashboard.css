@@ -1,0 +1,3479 @@
+/* ==========================================================================
+   Credit Card Dashboard section
+   Scope: everything is namespaced under .cc-dash / .cc-tooltip so nothing
+   leaks into the rest of the page. Behaviour lives in js/dashboard.js.
+   Breakpoint: <= 767px = mobile (matches the project's existing breakpoint).
+   ========================================================================== */
+
+.cc-dash {
+    --cc-font: "Roboto", "Open Sans", Arial, sans-serif;
+    --cc-navy: #1d3878;
+    --cc-blue: #3668de;
+    --cc-ink: #222222;
+    --cc-ink-2: #333;
+    --cc-link: #e3f3ff;
+    --cc-radius: 4px;
+    --cc-focus: #ffd75e;
+    --cc-focus-dark: #1d3878;
+    --cc-select-top: 0px;
+
+    position: relative;
+    margin: 0 0 20px;
+    font-family: var(--cc-font);
+    color: var(--cc-ink);
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cc-dash *,
+.cc-dash *::before,
+.cc-dash *::after,
+.cc-tooltip,
+.cc-tooltip::before {
+    box-sizing: border-box;
+}
+
+.cc-dash p,
+.cc-dash h2,
+.cc-dash h3,
+.cc-dash dl,
+.cc-dash dd,
+.cc-dash ul {
+    margin: 0;
+    padding: 0;
+}
+
+.cc-dash img {
+    max-width: none;
+}
+
+.cc-dash button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cc-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Neutralise the site-wide `button:focus { background:#fff; border-color:#0095d9 }`
+   (styles.css) for every button in this section, in all interaction states. */
+.cc-dash .cc-tip__trigger,
+.cc-dash .cc-tip__trigger:hover,
+.cc-dash .cc-tip__trigger:focus,
+.cc-dash .cc-tip__trigger:active {
+    background: transparent;
+    border-color: transparent;
+}
+
+.cc-dash .cc-select__trigger,
+.cc-dash .cc-select__trigger:hover,
+.cc-dash .cc-select__trigger:focus,
+.cc-dash .cc-select__trigger:active,
+.cc-dash .cc-nav,
+.cc-dash .cc-nav:hover,
+.cc-dash .cc-nav:focus,
+.cc-dash .cc-nav:active {
+    background: #fff;
+    color: var(--cc-navy);
+}
+
+/* Focus indicators ------------------------------------------------------- */
+.cc-dash a:focus,
+.cc-dash button:focus,
+.cc-dash [tabindex]:focus {
+    outline: none;
+}
+
+.cc-dash a:focus-visible,
+.cc-dash button:focus-visible,
+.cc-dash [tabindex]:focus-visible {
+    outline: 2px solid var(--cc-focus);
+    outline-offset: 2px;
+    border-radius: var(--cc-radius);
+}
+
+.cc-pouch a:focus-visible,
+.cc-pouch button:focus-visible,
+.cc-mpouch a:focus-visible,
+.cc-mpouch button:focus-visible,
+.cc-offer--desk a:focus-visible {
+    outline-color: var(--cc-focus-dark);
+}
+
+/* Panel ------------------------------------------------------------------ */
+.cc-dash__panel {
+    position: relative;
+    padding: 25px 33px 18px;
+    background: linear-gradient(180deg, #1d3878 0%, #3668de 100%);
+}
+
+.cc-dash__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 37px;
+}
+
+/* Custom select ---------------------------------------------------------- */
+.cc-select {
+    position: relative;
+    z-index: 6;
+    flex: 0 0 168px;
+    width: 168px;
+}
+
+.cc-select__inner {
+    position: relative;
+}
+
+.cc-select__trigger {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 37px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cc-radius);
+    background: #fff;
+    color: var(--cc-ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.cc-select__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: center;
+    padding: 0 10px 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cc-select__icon {
+    display: flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #dcdfe6;
+    color: var(--cc-navy);
+}
+
+.cc-select__icon svg {
+    transition: transform 0.2s ease;
+}
+
+.cc-select__trigger[aria-expanded="true"] .cc-select__icon svg {
+    transform: rotate(180deg);
+}
+
+.cc-select__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 20;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(300px, calc(100vw - 24px));
+    max-height: 264px;
+    padding: 4px 0;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: var(--cc-radius);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(16, 32, 80, 0.28);
+}
+
+.cc-select__list[hidden] {
+    display: none;
+}
+
+.cc-select__list:focus {
+    outline: none;
+}
+
+.cc-select__list:focus-visible {
+    outline: 2px solid var(--cc-focus);
+    outline-offset: 2px;
+}
+
+.cc-select__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 34px 8px 12px;
+    position: relative;
+    font-size: 13px;
+    color: var(--cc-ink);
+    cursor: pointer;
+    user-select: none;
+}
+
+.cc-select__option.is-active {
+    background: #eef3ff;
+}
+
+.cc-select__option[aria-selected="true"] {
+    font-weight: 500;
+    color: var(--cc-navy);
+}
+
+.cc-select__option[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 5px;
+    height: 10px;
+    margin-top: -7px;
+    border: solid var(--cc-navy);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.cc-select__swatch {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 17px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--cc-g1, #8b4a4a), var(--cc-g2, #6d3335));
+}
+
+.cc-select__num {
+    color: #5b5b5b;
+    font-weight: 400;
+}
+
+/* Combined credit limit -------------------------------------------------- */
+.cc-limit {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 12px;
+    row-gap: 7px;
+    align-items: center;
+    color: #fff;
+    font-size: 12px;
+}
+
+.cc-limit__meter {
+    display: contents;
+}
+
+.cc-limit__text {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 3px;
+}
+
+.cc-limit__value {
+    font-weight: 700;
+}
+
+.cc-limit__bar {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    width: 100%;
+    min-width: 160px;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.cc-limit__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f06bd0 0%, #a27bf3 100%);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-limit__total {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+}
+
+/* Tooltip trigger -------------------------------------------------------- */
+.cc-tip {
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+.cc-tip__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: -6px -6px -6px -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cc-tip__trigger img {
+    display: block;
+}
+
+/* Tooltip bubble (portalled to <body> so it is never clipped) ----------- */
+.cc-tooltip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    width: max-content;
+    max-width: min(226px, calc(100vw - 16px));
+    padding: 8px 11px;
+    border-radius: 4px;
+    background: #fff;
+    color: #2d2d2d;
+    font-family: "Roboto", "Open Sans", Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.45;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cc-tooltip.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cc-tooltip::before {
+    content: "";
+    position: absolute;
+    left: var(--cc-arrow-x, 50%);
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 3px rgba(0, 0, 0, 0.06);
+}
+
+.cc-tooltip[data-placement="bottom"]::before {
+    top: -5px;
+}
+
+.cc-tooltip[data-placement="top"]::before {
+    bottom: -5px;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Credit card (shared by desktop + mobile) ------------------------------ */
+.cc-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(var(--cc-angle, 160deg), var(--cc-g1, #a3615e) 0%, var(--cc-g2, #7b3b3e) 100%);
+    box-shadow: 0 6px 16px rgba(10, 20, 60, 0.28);
+}
+
+/* Foreground image (per card, from card data). */
+.cc-card__pattern {
+    position: absolute;
+    display: block;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Card logo image: same asset, position and size on every card. */
+.cc-card__logo {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.cc-card__num {
+    position: absolute;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.cc-card__limit {
+    position: absolute;
+    font-size: 12px;
+}
+
+.cc-card__limit-label {
+    display: block;
+    font-weight: 700;
+}
+
+.cc-card__limit-amt {
+    display: block;
+    margin-top: 6px;
+}
+
+.cc-card__link {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 0;
+    color: var(--cc-link);
+    font-size: 11px;
+    text-decoration: underline;
+}
+
+.cc-card__link:hover,
+.cc-card__link:focus {
+    color: #fff;
+}
+
+/* Payment summary (shared) ---------------------------------------------- */
+.cc-sum__title {
+    white-space: nowrap;
+    color: #1d3a8a;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cc-sum__stmt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cc-ink);
+    font-size: 11px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.cc-sum__stmt:hover,
+.cc-sum__stmt:focus {
+    color: var(--cc-navy);
+}
+
+.cc-sum__stmt svg {
+    flex: 0 0 auto;
+    color: #2a56c6;
+}
+
+.cc-sum__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #d3d8e2;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.cc-sum__cell {
+    min-width: 0;
+    padding: 13px 22px;
+}
+
+.cc-sum__cell:nth-child(odd) {
+    border-right: 1px solid #d3d8e2;
+}
+
+.cc-sum__cell:nth-child(-n + 2) {
+    border-bottom: 1px solid #d3d8e2;
+}
+
+.cc-sum__label {
+    color: var(--cc-ink-2);
+    font-size: 13px;
+}
+
+.cc-sum__value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    color: #111;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* A global page rule sets span weight; keep the amount bold. */
+.cc-sum__value > span {
+    font-weight: inherit;
+}
+
+.cc-sum__value .cc-tip__trigger {
+    margin: -4px -4px -4px 0;
+}
+
+.cc-sum__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.cc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(16, 32, 80, 0.25);
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-btn:hover,
+.cc-btn:focus {
+    color: #fff;
+    text-decoration: none;
+    filter: brightness(1.08);
+}
+
+.cc-btn--emi {
+    background: linear-gradient(90deg, #1479b0 0%, #1c5b95 100%);
+}
+
+.cc-btn--pay {
+    background: linear-gradient(90deg, #2c43a6 0%, #1f2e7c 100%);
+}
+
+/* Offer ribbon (shared) -------------------------------------------------- */
+.cc-offer__icon {
+    flex: 0 0 auto;
+    display: block;
+}
+
+.cc-offer__hl {
+    color: #ffd75e;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Desktop / tablet (>= 768px)
+   ========================================================================== */
+.cc-mob {
+    display: none;
+}
+
+.cc-desk {
+    /* Visible part of the card; the rest is tucked under the pouch. */
+    --cc-card-visible: clamp(140px, 23%, 168px);
+    position: relative;
+    height: 251px;
+    margin-top: 15px;
+}
+
+.cc-desk__cards {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: calc(var(--cc-card-visible) + 37px);
+    height: 247px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.cc-desk__cards {
+    /* Horizontal swipes go to dashboard.js; vertical page scrolling still works. */
+    touch-action: pan-y;
+}
+
+.cc-desk__cards .swiper-slide {
+    height: 100%;
+}
+
+.cc-desk .cc-card__pattern {
+    right: 0;
+    bottom: 0;
+    width: 168px;
+}
+
+.cc-desk .cc-card__logo {
+    top: 22px;
+    left: 15px;
+    width: 64px;
+}
+
+.cc-desk .cc-card__num {
+    top: 18px;
+    right: 44px;
+}
+
+.cc-desk .cc-card__limit {
+    left: 15px;
+    bottom: 12px;
+}
+
+/* Pouch: left + right caps as background, the middle strip tiles in between
+   on a pseudo element so the transparent notch in the left cap stays see-through. */
+.cc-pouch {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: var(--cc-card-visible);
+    z-index: 2;
+    background:
+        url("../img/dashboard/desktop-left-side.png") left top / 33px 100% no-repeat,
+        url("../img/dashboard/desktop-right-side.png") right top / 34px 100% no-repeat;
+}
+
+.cc-pouch::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    right: 33px;
+    background: url("../img/dashboard/desktop-middle-repeat.png") left top / 33px 100% repeat-x;
+}
+
+.cc-pouch__corner {
+    position: absolute;
+    left: -5px;
+    display: block;
+}
+
+.cc-pouch__corner--top {
+    top: 0;
+}
+
+.cc-pouch__corner--bottom {
+    bottom: 0;
+}
+
+.cc-desk__content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.cc-desk__content .swiper-slide {
+    height: 100%;
+    padding: 21px clamp(26px, 6%, 43px) 18px clamp(34px, 6.5%, 41px);
+}
+
+.cc-desk__content .swiper-slide:not(.swiper-slide-active) {
+    pointer-events: none;
+}
+
+.cc-desk .cc-sum {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.cc-desk .cc-sum__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 2px;
+    min-height: 28px;
+    margin-bottom: 8px;
+}
+
+.cc-desk .cc-sum__actions {
+    margin-top: auto;
+}
+
+/* Desktop nav arrows */
+.cc-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--cc-navy);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cc-nav--prev {
+    left: 0;
+    transform: translate(-50%, -50%);
+}
+
+.cc-nav--next {
+    right: 0;
+    transform: translate(50%, -50%);
+}
+
+.cc-nav:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.cc-nav:not(:disabled):hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Desktop offer ribbon */
+.cc-offer--desk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    margin-top: 15px;
+    padding: 8px 12px 8px 14px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0e6537 0%, #0b6a38 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.cc-offer--desk:empty {
+    display: none;
+}
+
+.cc-offer--desk .cc-offer__icon {
+    width: 26px;
+    height: auto;
+}
+
+.cc-offer--desk .cc-offer__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cc-offer--desk .cc-offer__sub {
+    display: none;
+}
+
+.cc-offer__cta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background: #fff;
+    color: #0f6e3f;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cc-offer__cta:hover,
+.cc-offer__cta:focus {
+    color: #0b5430;
+    text-decoration: underline;
+}
+
+/* Tablet / small laptop: keep the same composition, tighten spacing */
+@media (min-width: 768px) and (max-width: 991px) {
+    .cc-dash__panel {
+        padding: 20px 24px 16px;
+    }
+
+    .cc-dash__topbar {
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+
+    .cc-limit {
+        grid-template-columns: 1fr auto;
+    }
+
+    .cc-desk {
+        height: 271px;
+    }
+
+    .cc-desk__cards {
+        height: 267px;
+    }
+
+    .cc-desk__content .swiper-slide {
+        padding: 18px 28px 16px 38px;
+    }
+
+    .cc-desk .cc-sum__head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .cc-sum__cell {
+        padding: 10px 12px;
+    }
+
+    .cc-sum__value {
+        font-size: 17px;
+    }
+}
+
+/* ==========================================================================
+   Mobile (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .cc-desk,
+    .cc-offer--desk {
+        display: none;
+    }
+
+    .cc-mob {
+        display: block;
+    }
+
+    /* Break out of the page container's side padding (full-width blue panel)
+       and pull up over its 20px top padding + 1px top border, so the panel
+       sits directly under the header. Only this section's own box moves; the
+       shared wrapper (.main-wrap) is left untouched. */
+    .cc-dash {
+        --cc-pull-up: 21px;
+        margin-top: calc(var(--cc-pull-up) * -1);
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+    }
+
+    .cc-dash__panel {
+        padding: 16px 10px 14px;
+    }
+
+    .cc-dash__topbar {
+        display: block;
+        min-height: 0;
+    }
+
+    /* Dropdown: fixed under the site header, revealed on upward scroll. */
+    .cc-select {
+        position: fixed;
+        top: var(--cc-select-top);
+        left: 0;
+        right: 0;
+        z-index: 990;
+        width: auto;
+        padding: 8px 12px;
+        background: #1d3878;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        visibility: hidden;
+    }
+
+    .cc-dash.is-ready .cc-select {
+        visibility: visible;
+    }
+
+    /* Fallback when GSAP is unavailable */
+    .cc-dash.cc-no-gsap .cc-select {
+        transform: translateY(calc(-100% - var(--cc-select-top) - 12px));
+        transition: transform 0.3s ease;
+    }
+
+    .cc-dash.cc-no-gsap .cc-select.is-shown {
+        transform: none;
+    }
+
+    .cc-select__trigger {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .cc-select__icon {
+        flex-basis: 44px;
+    }
+
+    .cc-select__list {
+        right: 0;
+        width: auto;
+        max-width: none;
+        max-height: min(320px, 60vh);
+    }
+
+    .cc-limit {
+        grid-template-columns: 1fr;
+        row-gap: 6px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .cc-limit__total {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .cc-limit__bar {
+        min-width: 0;
+    }
+
+    .cc-mob__stage {
+        /* How much of the card is tucked inside the pouch. Shared by the pouch
+           offset, the arrow position and the foreground image. */
+        --cc-pouch-overlap: 40px;
+        position: relative;
+        max-width: 355px;
+        margin: 0 auto;
+    }
+
+    /* Card inset equals the corner-flap width (13px), so the flaps on the
+       pouch's top corners always meet the card edges at every width. */
+    .cc-mob__cardwrap {
+        position: relative;
+        z-index: 1;
+        margin: 14px 13px 0;
+    }
+
+    .cc-mob__cards {
+        position: relative;
+        aspect-ratio: 329 / 198;
+    }
+
+    /* Same round arrows as desktop, centred on the card edges and on the part
+       of the card that sits above the pouch (bottom 40px is tucked inside). */
+    .cc-mob .cc-nav {
+        top: calc((100% - var(--cc-pouch-overlap)) / 2);
+    }
+
+    .cc-mcard {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+    }
+
+    /* Foreground image sits on the pouch's top edge (as in the design), so
+       none of it is hidden inside the pouch. */
+    .cc-mob .cc-card__pattern {
+        right: 0;
+        bottom: var(--cc-pouch-overlap);
+        width: 100%;
+        max-width: 329px;
+    }
+
+    .cc-mob .cc-card__logo {
+        top: 19px;
+        left: 18px;
+        width: 92px;
+    }
+
+    /* Right inset leaves room for the next-card arrow on the card edge. */
+    .cc-mob .cc-card__limit {
+        top: 48px;
+        right: 26px;
+        text-align: right;
+        font-size: 13px;
+    }
+
+    .cc-mob .cc-card__link {
+        font-size: 12px;
+    }
+
+    .cc-mob .cc-card__num {
+        top: 118px;
+        left: 18px;
+        font-size: 15px;
+    }
+
+    /* Pouch built from top / repeating middle / bottom slices */
+    .cc-mpouch {
+        position: relative;
+        z-index: 2;
+        margin-top: calc(var(--cc-pouch-overlap) * -1);
+    }
+
+    .cc-mpouch__corner {
+        position: absolute;
+        top: -10px;
+        display: block;
+    }
+
+    .cc-mpouch__corner--left {
+        left: 0;
+    }
+
+    .cc-mpouch__corner--right {
+        right: 0;
+    }
+
+    /* Slices overlap by 1px: their fractional heights would otherwise leave a
+       sub-pixel gap through which the card tucked behind the pouch shows as a line. */
+    .cc-mpouch__top {
+        position: relative;
+        margin-bottom: -1px;
+        aspect-ratio: 533 / 40;
+        background: url("../img/dashboard/mobile-top.png") center top / 100% 100% no-repeat;
+    }
+
+    .cc-mpouch__body {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        padding: 0 17px 2px;
+        background: url("../img/dashboard/mobile-middle-repeat.png") center top / 100% auto repeat-y;
+    }
+
+    .cc-mpouch__bottom {
+        position: relative;
+        margin-top: -1px;
+        aspect-ratio: 533 / 54;
+        background: url("../img/dashboard/mobile-bottom.png") center top / 100% 100% no-repeat;
+    }
+
+    /* Content panes are stacked in one grid cell: the pouch keeps the height of
+       the tallest pane so switching cards never shifts the layout. */
+    .cc-mpane {
+        grid-area: 1 / 1;
+        min-width: 0;
+        font-family: "Open Sans", Arial, sans-serif;
+    }
+
+    .cc-mpane .cc-offer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 8px 8px 8px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 7px;
+        background: linear-gradient(90deg, #0e6537 0%, #0b6a38 100%);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.45;
+        text-decoration: none;
+    }
+
+    .cc-mpane .cc-offer:hover,
+    .cc-mpane .cc-offer:focus {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .cc-mpane .cc-offer__icon {
+        width: 26px;
+        height: auto;
+    }
+
+    .cc-mpane .cc-offer__text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .cc-mpane .cc-offer__sub {
+        display: block;
+    }
+
+    .cc-mpane .cc-offer__arrow {
+        flex: 0 0 auto;
+        display: block;
+    }
+
+    .cc-mpane .cc-offer__hl {
+        color: #f3d98a;
+    }
+
+    /* Amounts sit directly on the leather (no white box); the divider lines
+       run out towards the pouch stitching, as in the mobile design. */
+    .cc-mpane .cc-sum__grid {
+        margin: 10px -10px 0;
+        border: 0;
+        border-top: 1px solid #c6ccd5;
+        border-bottom: 1px solid #c6ccd5;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .cc-mpane .cc-sum__cell {
+        padding: 12px 10px 12px 20px;
+        border-color: #c6ccd5;
+    }
+
+    .cc-mpane .cc-sum__cell:nth-child(even) {
+        padding-left: 17px;
+    }
+
+    .cc-mpane .cc-sum__label {
+        color: #222222;
+        font-size: 12px;
+    }
+
+    .cc-mpane .cc-sum__value {
+        margin-top: 4px;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .cc-mpane .cc-sum__stmt {
+        margin: 16px 0 14px 10px;
+        font-size: 12px;
+    }
+
+    .cc-mpane .cc-sum__actions {
+        gap: 10px;
+    }
+
+    .cc-mpane .cc-btn {
+        min-height: 42px;
+    }
+}
+
+@media (max-width: 359px) {
+    .cc-mpane .cc-sum__value {
+        font-size: 16px;
+    }
+
+    .cc-mpane .cc-sum__cell,
+    .cc-mpane .cc-sum__cell:nth-child(even) {
+        padding: 10px 8px 10px 12px;
+    }
+}
+
+/* Reduced motion: no CSS transitions (JS also skips GSAP / Swiper animation) */
+@media (prefers-reduced-motion: reduce) {
+    .cc-limit__fill,
+    .cc-select__icon svg,
+    .cc-btn,
+    .cc-nav,
+    .cc-dash.cc-no-gsap .cc-select {
+        transition: none;
+    }
+}
+
+/* Windows high contrast */
+@media (forced-colors: active) {
+    .cc-limit__fill {
+        background: Highlight;
+    }
+
+    .cc-nav,
+    .cc-select__trigger,
+    .cc-btn {
+        border: 1px solid ButtonText;
+    }
+}
+
+
+/* ##########################################################################
+   PAGE: Loan on Card (loan-on-card.html)
+   Separate feature block; every rule below is scoped to .loc / .loan / .loc-*
+   ########################################################################## */
+
+/* ==========================================================================
+   Loan on Card page
+   Scope: every rule is namespaced under .loc / .loan / .loc-* so nothing
+   leaks into the shared site shell. Behaviour lives in js/dashboard.js (Loan on Card block).
+   Breakpoint: <= 767px = mobile (matches the project's existing breakpoint).
+   Colours are chosen to meet WCAG 2.2 AA contrast (text >= 4.5:1).
+   ========================================================================== */
+
+.loc {
+    --loc-ink: #222222;
+    --loc-ink-2: #444444;
+    --loc-muted: #555555;
+    --loc-blue: #0b55c4;
+    --loc-navy: #0b3a8c;
+    --loc-line: #dbe0ea;
+    --loc-card: #f6f8fc;
+    --loc-focus: #0b3a8c;
+    --loc-radius: 10px;
+
+    display: block;
+    position: relative;
+    /* Card layout responds to the width of the page's content column (the
+       site sidebar takes part of the screen), not just the viewport. */
+    container-type: inline-size;
+    container-name: loc;
+    padding: 22px 26px 40px;
+    color: var(--loc-ink);
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+    background:
+        radial-gradient(60% 260px at 0% 0%, rgba(196, 225, 255, 0.7), transparent 70%),
+        radial-gradient(50% 240px at 55% 0%, rgba(236, 224, 250, 0.75), transparent 70%),
+        radial-gradient(45% 260px at 100% 0%, rgba(253, 236, 214, 0.75), transparent 70%),
+        #fff;
+}
+
+.loc *,
+.loc *::before,
+.loc *::after {
+    box-sizing: border-box;
+}
+
+/* Reset with element-level specificity (0,0,1): it overrides the site's bare
+   `p { margin: 1em 0 }` / `dd { margin-left: 40px }` (this file loads later),
+   while any component class rule below still wins over it. */
+:where(.loc) h1,
+:where(.loc) h2,
+:where(.loc) h3,
+:where(.loc) p,
+:where(.loc) dl,
+:where(.loc) dt,
+:where(.loc) dd {
+    margin: 0;
+    padding: 0;
+}
+
+.loc-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.loc-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.loc svg {
+    flex: 0 0 auto;
+}
+
+/* Focus ------------------------------------------------------------------ */
+.loc a:focus {
+    outline: none;
+}
+
+.loc a:focus-visible {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.loan__top a:focus-visible,
+.loc-offer a:focus-visible,
+.loan__go:focus-visible {
+    outline-color: #ffd75e;
+}
+
+/* Page heading ------------------------------------------------------------ */
+.loc__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.loc__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: -8px;
+    border-radius: 50%;
+    color: #111;
+}
+
+.loc__back:hover,
+.loc__back:focus {
+    color: #111;
+    background: rgba(11, 58, 140, 0.08);
+}
+
+.loc__title {
+    color: #111;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* Offer banner ------------------------------------------------------------ */
+.loc-offer {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 110px;
+    padding: 16px 28px 16px 24px;
+    border-radius: 8px;
+    color: #fff;
+    /* darker right end than the design so white text keeps >= 4.5:1 */
+    background: linear-gradient(90deg, #0d6a3a 0%, #12803f 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.loc-offer__img {
+    flex: 0 0 auto;
+    width: 62px;
+    height: auto;
+}
+
+.loc-offer__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.loc-offer__title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+}
+
+.loc-offer__text {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.loc-offer__cta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--loc-navy);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.loc-offer__cta:hover,
+.loc-offer__cta:focus {
+    color: var(--loc-navy);
+    text-decoration: underline;
+}
+
+/* Section groups ---------------------------------------------------------- */
+.loc-group {
+    margin-top: 32px;
+}
+
+.loc-group__title {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #c8ccd4;
+    color: #111;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* Loan card --------------------------------------------------------------- */
+.loan {
+    margin-top: 28px;
+    padding-right: 26px; /* room for the arrow that overlaps the card edge */
+}
+
+.loan__name {
+    margin-bottom: 12px;
+    color: var(--loc-blue);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.loan__card {
+    position: relative;
+    border: 1px solid var(--loc-line);
+    border-radius: var(--loc-radius);
+    background: var(--loc-card);
+    box-shadow: 0 2px 8px rgba(23, 43, 99, 0.08);
+}
+
+/* header bar */
+.loan__top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 54px;
+    padding: 8px 18px 8px 24px;
+    border-radius: var(--loc-radius) var(--loc-radius) 0 0;
+    color: #fff;
+    /* lighter end darkened vs design so white text keeps >= 4.5:1 */
+    background: linear-gradient(90deg, #0a5aa8 0%, #0773c4 100%);
+}
+
+.loan__vcn {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+}
+
+.loan__vcn strong {
+    font-weight: 700;
+}
+
+.loan__dots {
+    margin: 0 4px 0 6px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+
+.loan__mask,
+.loan__colon {
+    display: none;
+}
+
+.loan__stmt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px; /* WCAG 2.5.8 target size */
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+}
+
+.loan__stmt:hover,
+.loan__stmt:focus {
+    color: #fff;
+}
+
+.loan__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.loan__status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.loan__status--active {
+    background: #e2f4e7;
+    color: #0a6630;
+}
+
+.loan__status--outline {
+    border: 1px solid #0a6630;
+    background: #e9f7ed;
+    color: #0a6630;
+}
+
+.loan__status--closed {
+    background: #56657f;
+    color: #fff;
+}
+
+.loan__status--closed::before {
+    display: none;
+}
+
+/* body: three columns on desktop */
+.loan__body {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.85fr) minmax(0, 1.65fr) minmax(200px, 0.9fr);
+}
+
+.loan__body > * {
+    min-width: 0;
+    padding: 22px 24px;
+}
+
+.loan__body > * + * {
+    border-left: 1px solid var(--loc-line);
+}
+
+.loan__meta {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+}
+
+.loan__meta-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: center;
+}
+
+.loan__icon {
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: #ece9f3;
+}
+
+.loan__icon img {
+    display: block;
+}
+
+.loan__meta dt {
+    color: var(--loc-muted);
+    font-size: 15px;
+}
+
+.loan__meta dd {
+    color: var(--loc-ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* EMI column */
+.loan__emi-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label due"
+        "amt   due";
+    align-items: center;
+    column-gap: 16px;
+}
+
+.loan__emi-label {
+    grid-area: label;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--loc-ink);
+    font-size: 16px;
+}
+
+.loan__emi-amt {
+    grid-area: amt;
+    color: #111;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.loan__due {
+    grid-area: due;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #b7e3ec;
+    border-radius: 6px;
+    background: #dff6fb;
+    color: var(--loc-ink);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.loan__due-icon {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.loan__flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.loan__flag--overdue {
+    background: #b3261e;
+}
+
+.loan__flag--paid {
+    background: #1b7d33;
+}
+
+.loan__progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    column-gap: 12px;
+    margin-top: 14px;
+    font-size: 15px;
+}
+
+.loan__paid {
+    color: var(--loc-ink);
+}
+
+.loan__outstanding {
+    color: var(--loc-ink);
+    text-align: right;
+}
+
+.loan__bar {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #c5cff3;
+}
+
+.loan__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: inherit;
+    background: #0b5fd0;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* pay column */
+.loan__pay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.loan__last {
+    color: var(--loc-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.loan__last-label {
+    display: block;
+    color: var(--loc-ink-2);
+}
+
+.loan__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.loan__btn {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.loan__btn--pay {
+    color: #fff;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #233f9f 0%, #182b7d 100%);
+    box-shadow: 0 2px 4px rgba(16, 32, 80, 0.25);
+}
+
+.loan__btn--pay:hover,
+.loan__btn--pay:focus {
+    color: #fff;
+    text-decoration: none;
+    filter: brightness(1.1);
+}
+
+.loan__btn--ghost {
+    border: 1px solid #8a93a6;
+    background: #fff;
+    color: var(--loc-navy);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.loan__btn--ghost:hover,
+.loan__btn--ghost:focus {
+    color: var(--loc-navy);
+    background: #eef3ff;
+    text-decoration: none;
+}
+
+/* "View Statement" appears in the header on desktop, as a button on mobile */
+.loan__stmt--bottom {
+    display: none;
+}
+
+/* auto-debit notice */
+.loan__notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border-radius: 0 0 var(--loc-radius) var(--loc-radius);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    /* darker than the design's teal so white text keeps >= 4.5:1 */
+    background: #0b7a6d;
+}
+
+/* Round arrow that overlaps the card's right edge.
+   --loc-go-size : arrow diameter
+   --loc-go-in   : how much of it sits inside the card. The right-hand column
+                   reserves this much (+10px) so content never runs under it. */
+.loan__card {
+    --loc-go-size: 44px;
+    --loc-go-in: 22px;
+}
+
+.loan__go {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--loc-go-size);
+    height: var(--loc-go-size);
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, #3f66c9 0%, #22409f 100%);
+    box-shadow: 0 3px 8px rgba(20, 40, 110, 0.35);
+    transform: translate(calc(var(--loc-go-size) - var(--loc-go-in)), -50%);
+}
+
+/* keep the right-hand column clear of the arrow */
+.loan__body > .loan__pay {
+    padding-right: calc(var(--loc-go-in) + 10px);
+}
+
+.loan__go:hover,
+.loan__go:focus {
+    color: #fff;
+    filter: brightness(1.1);
+}
+
+/* Collapsible loans (#4, #5) ---------------------------------------------- */
+/* Expanded: identical to loans #1-#3 (blue header, View Statement link,
+   Active badge, round arrow). Collapsed: a light summary row. The toggle
+   button's hit area is stretched over the whole header with ::after, so the
+   row is clickable anywhere while the View Statement link stays separate. */
+.loan--collapsible .loan__top {
+    position: relative;
+}
+
+/* `.loc` prefix beats the site-wide `button:focus { background:#fff }` rule */
+.loc .loan__toggle,
+.loc .loan__toggle:focus {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.loc .loan__toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.loc .loan__toggle:focus {
+    outline: none;
+}
+
+.loc .loan__toggle:focus-visible::after {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 2px;
+    border-radius: var(--loc-radius);
+}
+
+/* link and chevron sit above / ignore the stretched hit area */
+.loan--collapsible .loan__stmt--top {
+    position: relative;
+    z-index: 1;
+}
+
+.loan__toggle-chev {
+    flex: 0 0 auto;
+    pointer-events: none;
+    transition: transform 0.25s ease;
+}
+
+.loan--collapsible.is-open .loan__toggle-chev {
+    transform: rotate(90deg);
+}
+
+/* ---- collapsed state ---- */
+.loan--collapsible:not(.is-open) .loan__card {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.loan--collapsible:not(.is-open) .loan__top {
+    border: 1px solid #c9d6f5;
+    border-radius: var(--loc-radius);
+    background: #eef4ff;
+    color: var(--loc-navy);
+    transition: background-color 0.2s ease;
+}
+
+.loan--collapsible:not(.is-open) .loan__top:hover {
+    background: #e3ecff;
+}
+
+.loan--collapsible:not(.is-open) .loan__dots {
+    opacity: 1;
+}
+
+.loan--collapsible:not(.is-open) .loan__stmt--top,
+.loan--collapsible:not(.is-open) .loan__go {
+    display: none;
+}
+
+.loan--collapsible:not(.is-open) .loan__status--active {
+    border: 1px solid #0a6630;
+    background: #e9f7ed;
+}
+
+.loan__panel {
+    overflow: hidden;
+}
+
+.loan__panel[hidden] {
+    display: none;
+}
+
+/* Closed loan --------------------------------------------------------------- */
+.loan--closed .loan__name {
+    color: #111;
+}
+
+.loan--closed .loan__card {
+    border-color: #b9c8ea;
+}
+
+.loan--closed .loan__top {
+    color: var(--loc-ink);
+    background: linear-gradient(90deg, #fbf3fb 0%, #e6eefc 100%);
+    border-bottom: 1px solid #c9d6f0;
+}
+
+.loan--closed .loan__stmt {
+    color: var(--loc-navy);
+}
+
+.loan--closed .loan__emi-amt,
+.loan--closed .loan__emi-label {
+    color: var(--loc-muted);
+}
+
+.loan--closed .loan__fill {
+    background: #666;
+}
+
+.loan--closed .loan__bar {
+    background: #d6d6d6;
+}
+
+/* Desktop closed card: label/value rows, total on the right, no progress */
+@media (min-width: 768px) {
+    .loan--closed .loan__mask,
+    .loan--closed .loan__colon {
+        display: inline;
+    }
+
+    .loan--closed .loan__mask {
+        margin-left: 4px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .loan--closed .loan__vcn {
+        font-size: 15px;
+    }
+
+    .loan--closed .loan__dots {
+        display: none;
+    }
+
+    .loan--closed .loan__top {
+        padding-right: 0;
+    }
+
+    .loan--closed .loan__status--closed {
+        align-self: stretch;
+        min-height: 0;
+        margin: -8px 0;
+        padding: 0 32px;
+        border-left: 1px solid #c9d6f0;
+        border-radius: 0 var(--loc-radius) 0 0;
+        background: transparent;
+        color: #111;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+
+    .loan--closed .loan__body {
+        grid-template-columns: 1fr 1.1fr;
+    }
+
+    .loan--closed .loan__body > .loan__emi {
+        padding-right: calc(var(--loc-go-in) + 10px);
+    }
+
+    /* centre the arrow on the body, below the header bar */
+    .loan--closed .loan__go {
+        top: calc(50% + 28px);
+    }
+
+    .loan--closed .loan__pay,
+    .loan--closed .loan__progress,
+    .loan--closed .loan__last,
+    .loan--closed .loan__icon {
+        display: none;
+    }
+
+    .loan--closed .loan__meta {
+        gap: 6px;
+    }
+
+    .loan--closed .loan__meta-item {
+        grid-template-columns: 1fr auto;
+    }
+
+    .loan--closed .loan__meta dt {
+        color: var(--loc-ink);
+    }
+
+    .loan--closed .loan__meta dd {
+        color: var(--loc-ink);
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+    .loan--closed .loan__emi-head {
+        grid-template-columns: minmax(0, 190px) 1fr;
+        grid-template-areas: "label amt";
+        align-items: start;
+    }
+
+    .loan--closed .loan__emi-label {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .loan--closed .loan__emi-amt {
+        justify-self: end;
+        font-size: 17px;
+        line-height: 1.4;
+    }
+}
+
+/* Narrower content column (desktop with sidebar) ---------------------------
+   Keeps the design's three-column card (details | EMI | payment) and its
+   proportions; only type and spacing tighten so everything fits on one line.
+   Below 600px of column width (tablets) it falls back to a two-row card. */
+@media (min-width: 768px) {
+    @container loc (max-width: 940px) {
+        .loan__card {
+            --loc-go-size: 36px;
+            --loc-go-in: 18px;
+        }
+
+        .loan__body {
+            grid-template-columns: 26.8% 43% 30.2%;
+        }
+
+        .loan__body > * {
+            padding: 18px 14px;
+        }
+
+        .loan__top {
+            gap: 12px;
+            padding-left: 18px;
+            padding-right: 14px;
+        }
+
+        .loan__vcn,
+        .loan__toggle .loan__vcn {
+            font-size: 15px;
+        }
+
+        .loan__stmt {
+            font-size: 13px;
+        }
+
+        .loan__status {
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        /* details column */
+        .loan__meta {
+            gap: 18px;
+        }
+
+        .loan__meta-item {
+            grid-template-columns: 34px 1fr;
+            column-gap: 10px;
+        }
+
+        .loan__icon {
+            width: 34px;
+            height: 34px;
+        }
+
+        .loan__meta dt {
+            font-size: 13px;
+        }
+
+        .loan__meta dd {
+            font-size: 15px;
+        }
+
+        /* EMI column */
+        .loan__emi-head {
+            column-gap: 8px;
+        }
+
+        /* With an OVERDUE / PAID tag, give the label the full width so the tag
+           stays on the label line; the due chip then sits beside the amount. */
+        .loan__emi-head:has(.loan__flag) {
+            grid-template-areas:
+                "label label"
+                "amt   due";
+        }
+
+        .loan__emi-label {
+            font-size: 14px;
+        }
+
+        .loan__emi-amt {
+            font-size: 26px;
+        }
+
+        .loan__due {
+            gap: 4px;
+            padding: 6px 7px;
+            font-size: 12px;
+        }
+
+        .loan__progress {
+            margin-top: 12px;
+            row-gap: 8px;
+            column-gap: 8px;
+            font-size: 13px;
+        }
+
+        .loan__bar {
+            height: 9px;
+        }
+
+        /* payment column */
+        .loan__pay {
+            gap: 12px;
+        }
+
+        .loan__last {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .loan__btn {
+            min-height: 44px;
+            font-size: 15px;
+        }
+
+        .loan__btn--ghost {
+            font-size: 13px;
+        }
+
+
+        .loan__notice {
+            padding: 11px 18px;
+            font-size: 13px;
+        }
+
+        /* closed card */
+        .loan--closed .loan__body {
+            grid-template-columns: 1fr 1.1fr;
+        }
+
+        .loan--closed .loan__emi-head {
+            grid-template-columns: minmax(0, 170px) 1fr;
+        }
+
+        .loan--closed .loan__emi-label,
+        .loan--closed .loan__emi-amt {
+            font-size: 15px;
+        }
+
+        .loan--closed .loan__status--closed {
+            padding: 0 22px;
+            font-size: 14px;
+        }
+    }
+
+    /* Very narrow column (tablet portrait): two-row card */
+    @container loc (max-width: 600px) {
+        .loan__body {
+            grid-template-columns: 200px minmax(0, 1fr);
+        }
+
+        .loan__pay {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-top: 1px solid var(--loc-line);
+        }
+
+        .loan__body > .loan__pay {
+            border-left: 0;
+        }
+
+        .loan__pay .loan__last-label {
+            display: inline;
+        }
+
+        .loan__pay .loan__actions {
+            flex: 0 0 200px;
+        }
+
+        .loan__emi-head {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "label"
+                "amt"
+                "due";
+            row-gap: 6px;
+        }
+
+        .loan__due {
+            justify-self: start;
+        }
+
+        .loc-offer {
+            flex-wrap: wrap;
+        }
+    }
+}
+
+/* ==========================================================================
+   Mobile (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .loc {
+        padding: 0 16px 32px;
+    }
+
+    .loc__head {
+        position: relative;
+        justify-content: center;
+        min-height: 54px;
+        margin: 0 -16px 16px;
+        padding: 0 52px;
+        border-bottom: 1px solid #d5d8de;
+    }
+
+    .loc__back {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        margin: 0;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        margin-left: -10px;
+    }
+
+    .loc__title {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .loc-offer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "body img"
+            "cta  img";
+        gap: 12px 10px;
+        padding: 18px 16px 18px 18px;
+    }
+
+    .loc-offer__body {
+        grid-area: body;
+    }
+
+    .loc-offer__img {
+        grid-area: img;
+        align-self: center;
+        width: 84px;
+    }
+
+    .loc-offer__cta {
+        grid-area: cta;
+        justify-self: start;
+    }
+
+    .loc-offer__title {
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    .loc-offer__text {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .loc-group {
+        margin-top: 24px;
+    }
+
+    .loc-group__title {
+        font-size: 18px;
+        padding-bottom: 10px;
+    }
+
+    .loan {
+        margin-top: 22px;
+        padding-right: 0;
+    }
+
+    /* Mobile gaps per design (375px frame): 16px screen->card on the left,
+       24px card->screen on the right (16px page padding + 8px). The arrow's
+       outer part (18px) then ends ~6px inside the screen edge, never clipped. */
+    .loan__card {
+        margin-right: 8px;
+    }
+
+    .loan__top {
+        min-height: 52px;
+        padding: 8px 14px 8px 20px;
+    }
+
+    .loan__vcn {
+        font-size: 15px;
+    }
+
+    .loan__stmt--top {
+        display: none;
+    }
+
+    .loan__stmt--bottom {
+        display: flex;
+    }
+
+    .loan__body {
+        display: block;
+        /* design insets: 18px left, 28px right (clears the arrow's 16px inner part) */
+        padding: 0 28px 18px 18px;
+    }
+
+    .loan__body > * {
+        padding: 0;
+    }
+
+    .loan__body > * + * {
+        border-left: 0;
+    }
+
+    .loan__meta {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 14px 0;
+        border-bottom: 1px solid #c9d3ee;
+    }
+
+    .loan__meta-item {
+        grid-template-columns: 34px 1fr;
+        column-gap: 10px;
+    }
+
+    .loan__icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .loan__icon img {
+        width: auto;
+        height: 16px;
+    }
+
+    .loan__meta dt {
+        font-size: 13px;
+    }
+
+    .loan__meta dd {
+        font-size: 15px;
+    }
+
+    .loan__emi {
+        padding-top: 16px;
+    }
+
+    .loan__emi-head {
+        column-gap: 10px;
+    }
+
+    .loan__emi-amt {
+        font-size: 32px;
+    }
+
+    .loan__due {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .loan__progress {
+        font-size: 14px;
+    }
+
+    .loan__pay {
+        gap: 12px;
+        padding-top: 16px;
+    }
+
+    .loan__last {
+        line-height: 1.4;
+    }
+
+    .loan__last-label {
+        display: inline;
+    }
+
+    .loan__btn {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .loan__btn--ghost {
+        font-size: 14px;
+    }
+
+    .loan__notice {
+        align-items: flex-start;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    .loan__card {
+        --loc-go-size: 34px;
+        --loc-go-in: 16px;
+    }
+
+    /* body padding (20px) already clears the arrow on mobile */
+    .loan__body > .loan__pay {
+        padding-right: 0;
+    }
+
+    /* mobile closed card keeps the same structure, greyed out */
+    .loan--closed .loan__emi-label {
+        font-size: 15px;
+    }
+
+    .loan--closed .loan__emi-amt {
+        font-size: 30px;
+    }
+
+    .loan--closed .loan__progress {
+        grid-template-columns: 1fr;
+    }
+
+    .loan--closed .loan__last {
+        margin-top: 16px;
+    }
+
+    .loan--closed .loan__actions .loan__btn--ghost {
+        flex-basis: 100%;
+    }
+}
+
+/* Small phones: shrink the EMI amount and due-date chip slightly so the chip
+   still fits beside the amount, clear of the round arrow. */
+@media (max-width: 400px) {
+    .loan__emi-head {
+        column-gap: 8px;
+    }
+
+    .loan__emi-amt {
+        font-size: 28px;
+    }
+
+    .loan--closed .loan__emi-amt {
+        font-size: 28px;
+    }
+
+    .loan__due {
+        gap: 5px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 359px) {
+    .loan__emi-head {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "label"
+            "amt"
+            "due";
+        row-gap: 6px;
+    }
+
+    .loan__due {
+        justify-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loan__fill,
+    .loan--collapsible .loan__top,
+    .loan__toggle-chev {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .loan__fill {
+        background: Highlight;
+    }
+
+    .loan__bar,
+    .loan__card {
+        border: 1px solid CanvasText;
+    }
+}
+
+
+/* ##########################################################################
+   PAGE: Loan detail (loan-detail.html)
+   Builds on the Loan on Card block above (.loc, .loan__*): same header bar,
+   icon tiles, EMI block, progress bar and buttons. New parts use .ld-*.
+   ########################################################################## */
+
+:where(.ld) ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ld-title--mob {
+    display: none;
+}
+
+/* the site's global span rule would otherwise drop the title's weight */
+.ld .loc__title span {
+    font-weight: inherit;
+}
+
+/* Summary card: header across the top, facts | EMI below ------------------ */
+.ld-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas:
+        "top  top"
+        "info emi";
+    margin-top: 6px;
+    border: 1px solid var(--loc-line);
+    border-radius: var(--loc-radius);
+    background: var(--loc-card);
+    box-shadow: 0 2px 8px rgba(23, 43, 99, 0.08);
+}
+
+/* desktop: the wrapper disappears so its children join the card's grid */
+.ld-card__main {
+    display: contents;
+}
+
+.ld-card__top {
+    grid-area: top;
+}
+
+.ld-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 24px 28px 26px;
+    border-right: 1px solid var(--loc-line);
+}
+
+.ld-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+}
+
+.ld-facts dt {
+    color: var(--loc-muted);
+    font-size: 15px;
+}
+
+.ld-facts dd {
+    color: var(--loc-ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ld-emi {
+    grid-area: emi;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px 26px 26px;
+}
+
+.ld-emi .loan__progress {
+    margin-top: 16px;
+}
+
+.ld-emi__last {
+    margin-top: 22px;
+    color: var(--loc-ink-2);
+    font-size: 14px;
+}
+
+.ld-emi__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+/* Outline button (Download Amortization Plan, Set Up Auto Debit) */
+.ld-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.ld-btn--outline {
+    border: 1px solid #3a5fd0;
+    background: #fff;
+    color: #1f4fbf;
+}
+
+.ld-btn--outline:hover,
+.ld-btn--outline:focus {
+    color: #1f4fbf;
+    background: #eef3ff;
+    text-decoration: none;
+}
+
+.ld-download {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Sections ---------------------------------------------------------------- */
+.ld-section {
+    margin-top: 34px;
+}
+
+.ld-section__title {
+    margin-bottom: 14px;
+    color: var(--loc-blue);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ld-panel {
+    border: 1px solid #b9c8ea;
+    border-radius: var(--loc-radius);
+    background: #f8f9fd;
+    box-shadow: 0 2px 8px rgba(23, 43, 99, 0.07);
+}
+
+/* Payment history */
+.ld-history__row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 24px;
+}
+
+.ld-history__row + .ld-history__row {
+    border-top: 1px solid #c9d6f0;
+}
+
+.ld-history__date {
+    color: var(--loc-ink);
+    font-size: 16px;
+}
+
+.ld-history__amt {
+    color: #111;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.ld-badge {
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.ld-badge--success {
+    background: #e2f3e5;
+    color: #1b6b30;
+}
+
+/* More options: plain links grouped in one panel */
+.ld-opts__item + .ld-opts__item {
+    border-top: 1px solid #c9d6f0;
+}
+
+.ld-opts__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+    padding: 16px 24px 16px 26px;
+    color: var(--loc-ink);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ld-opts__link:hover,
+.ld-opts__link:focus {
+    color: var(--loc-ink);
+    background: #eef3ff;
+    text-decoration: none;
+}
+
+.ld .ld-opts__link:focus-visible {
+    outline-offset: -3px;
+}
+
+.ld-opts__item:first-child .ld-opts__link {
+    border-radius: var(--loc-radius) var(--loc-radius) 0 0;
+}
+
+.ld-opts__item:last-child .ld-opts__link {
+    border-radius: 0 0 var(--loc-radius) var(--loc-radius);
+}
+
+.ld-opts__chev {
+    flex: 0 0 auto;
+    color: #555;
+}
+
+.ld-opts__group {
+    padding: 20px 24px 6px 26px;
+    color: var(--loc-ink);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.ld-opts__sub {
+    padding-bottom: 8px;
+}
+
+.ld-opts__link--sub {
+    min-height: 44px;
+    padding: 9px 24px 9px 40px;
+    font-weight: 400;
+}
+
+/* Narrower content column (desktop with sidebar) */
+@media (min-width: 768px) {
+    @container loc (max-width: 940px) {
+        .ld-info {
+            gap: 22px;
+            padding: 18px 18px 20px;
+        }
+
+        .ld-facts {
+            gap: 18px 12px;
+        }
+
+        .ld-facts dt {
+            font-size: 13px;
+        }
+
+        .ld-facts dd {
+            font-size: 15px;
+        }
+
+        .ld-emi {
+            padding: 18px 18px 20px;
+        }
+
+        .ld-emi__last {
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .ld-emi__actions {
+            gap: 10px;
+        }
+
+        .ld-btn,
+        .ld-emi__actions .loan__btn {
+            min-height: 46px;
+            font-size: 15px;
+        }
+
+        /* "Set Up Auto Debit" keeps its natural width; Pay Now takes the rest */
+        .ld-emi__actions {
+            grid-template-columns: minmax(0, 1fr) max-content;
+        }
+
+        .ld-emi__actions .ld-btn,
+        .ld-emi__actions .loan__btn {
+            padding: 6px 12px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+    }
+
+    @container loc (max-width: 600px) {
+        .ld-card {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "top"
+                "info"
+                "emi";
+        }
+
+        .ld-info {
+            border-right: 0;
+            border-bottom: 1px solid var(--loc-line);
+        }
+    }
+}
+
+/* Mobile (<= 767px): summary splits into two cards ------------------------ */
+@media (max-width: 767px) {
+    .ld-title--desk {
+        display: none;
+    }
+
+    .ld-title--mob {
+        display: inline;
+    }
+
+    .ld-card {
+        display: block;
+        margin-top: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .ld-card__main,
+    .ld-emi {
+        display: block;
+        border: 1px solid var(--loc-line);
+        border-radius: var(--loc-radius);
+        background: var(--loc-card);
+        box-shadow: 0 2px 8px rgba(23, 43, 99, 0.08);
+    }
+
+    .ld-info {
+        gap: 0;
+        padding: 0 18px 18px;
+        border-right: 0;
+    }
+
+    .ld-facts {
+        gap: 16px 12px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c9d3ee;
+    }
+
+    .ld-facts dt {
+        font-size: 13px;
+    }
+
+    .ld-facts dd {
+        font-size: 15px;
+    }
+
+    .ld-download {
+        margin-top: 18px;
+    }
+
+    .ld-emi {
+        margin-top: 20px;
+        padding: 18px;
+    }
+
+    .ld-emi__last {
+        margin-top: 18px;
+    }
+
+    .ld-emi__actions {
+        gap: 12px;
+    }
+
+    .ld-btn,
+    .ld-emi__actions .loan__btn {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .ld-section {
+        margin-top: 28px;
+    }
+
+    .ld-section__title {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .ld-history__row {
+        gap: 16px;
+        padding: 16px 18px;
+    }
+
+    .ld-history__date {
+        font-size: 15px;
+    }
+
+    .ld-history__amt {
+        font-size: 18px;
+    }
+
+    .ld-opts__link {
+        min-height: 56px;
+        padding: 14px 18px 14px 20px;
+        font-size: 16px;
+    }
+
+    .ld-opts__group {
+        padding: 16px 18px 4px 20px;
+        font-size: 16px;
+    }
+
+    .ld-opts__link--sub {
+        min-height: 44px;
+        padding: 9px 18px 9px 34px;
+    }
+}
+
+
+/* ##########################################################################
+   PAGE: Pay Now (pay-now.html)
+   Receipt-style payment picker. Builds on .loc (page shell, heading, back
+   link, container); new parts use .pn-*. One radio group (name="payOption")
+   spans all loans and the card, so exactly one amount can be chosen.
+   ########################################################################## */
+
+.loc.pn {
+    padding-bottom: 0;
+    background: #fff;
+}
+
+.pn__head {
+    margin: -22px -26px 0;
+    padding: 18px 26px;
+    border-bottom: 1px solid #d5d8de;
+    background: #fff;
+}
+
+.pn__form {
+    margin: 0 -26px;
+    padding: 30px 26px 0;
+    background: #e7eefb url("../img/dashboard/pay-now-bg.png") center top / cover no-repeat;
+}
+
+/* Printer slot + receipt sheet ------------------------------------------- */
+.pn__stage {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.pn__slot {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* the sheet starts inside the slot's dark opening (~35% down the slot) */
+.pn__paper {
+    position: relative;
+    z-index: 1;
+    width: 86%;
+    margin: -10.3% auto 0;
+    padding: 30px 30px 32px;
+    border-radius: 0 0 12px 12px;
+    background: #fbfbfb;
+    box-shadow: 0 8px 18px rgba(20, 40, 110, 0.12);
+}
+
+/* Sections (fieldsets) ---------------------------------------------------- */
+.pn-sec {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pn-sec + .pn-sec {
+    margin: 30px -30px 0;
+    padding: 30px 30px 0;
+    border-top: 2px dashed #c4c4c4;
+}
+
+.pn-sec__title {
+    float: left; /* lets the legend take the full width */
+    width: 100%;
+    padding: 0;
+    color: #0b55c4;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* the receipt's row of asterisks, drawn as a dotted line (not read aloud) */
+.pn-sec__title::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 5px;
+    margin: 6px auto 0;
+    background: radial-gradient(circle, #333 0.9px, transparent 1.3px) 0 0 / 6px 5px repeat-x;
+}
+
+/* Account group: "Select" column + card ---------------------------------- */
+.pn-acct {
+    clear: both;
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    padding-top: 18px;
+}
+
+.pn-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #222;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pn-pick__dot {
+    width: 30px;
+    height: 30px;
+    border: 2.5px solid #555;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.pn-acct.is-active .pn-pick__dot {
+    border-color: #1460d6;
+    background: radial-gradient(circle, #fff 0 5px, #1460d6 5.5px);
+    box-shadow: 0 2px 6px rgba(20, 70, 170, 0.45);
+}
+
+.pn-acct__card {
+    border: 1px solid #b9c8ea;
+    border-radius: 10px;
+    background: #fff;
+    transition: box-shadow 0.2s ease;
+}
+
+.pn-acct__hd {
+    padding: 12px 20px;
+    border-bottom: 1px solid #c9d6f0;
+    border-radius: 10px 10px 0 0;
+    color: #222;
+    font-size: 15px;
+    background: linear-gradient(90deg, #fbf3fb 0%, #e6eefc 100%);
+}
+
+.pn-acct__num {
+    font-weight: 700;
+}
+
+.pn-acct__label--mob {
+    display: none;
+}
+
+.pn-acct.is-active .pn-acct__card {
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(20, 40, 110, 0.22);
+}
+
+.pn-acct.is-active .pn-acct__hd {
+    border-bottom-color: transparent;
+    color: #fff;
+    background: linear-gradient(90deg, #0a5aa8 0%, #0773c4 100%);
+}
+
+.pn-acct__opts {
+    display: grid;
+    gap: 12px;
+    padding: 12px 26px 16px;
+}
+
+/* auto-debit warning */
+.pn-acct--alert .pn-acct__card {
+    border: 2px solid #c62828;
+}
+
+.pn-acct__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #c62828;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.pn-acct__note svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+}
+
+/* Option row --------------------------------------------------------------- */
+.pn-opt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: stretch;
+    min-height: 50px;
+    border: 1px solid #9db0dc;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* native radio stays focusable / announced; the circle is drawn by CSS */
+.pn-opt__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+.pn-opt__radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #9db0dc;
+}
+
+.pn-opt__radio::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #555;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.pn-opt__label {
+    align-self: center;
+    margin: 0; /* the site styles bare <label>: reset weight/margin */
+    padding: 0 14px;
+    color: #222;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.pn-opt__amt {
+    align-self: center;
+    padding-right: 18px;
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* selected */
+.pn-opt:has(.pn-opt__input:checked) {
+    border: 2px solid #1c3a9e;
+    background: linear-gradient(90deg, #fffdf2 0%, #f5edc6 100%);
+}
+
+.pn-opt:has(.pn-opt__input:checked) .pn-opt__radio {
+    border-right-color: #1c3a9e;
+}
+
+.pn-opt:has(.pn-opt__input:checked) .pn-opt__radio::before {
+    border-color: #1c3a9e;
+    background: radial-gradient(circle, #1c3a9e 0 4.5px, #fff 5px);
+}
+
+.pn-opt:has(.pn-opt__input:checked) .pn-opt__label,
+.pn-opt:has(.pn-opt__input:checked) .pn-opt__amt {
+    color: #1c3a9e;
+}
+
+/* keyboard focus on the hidden radio shows on the whole row */
+.pn-opt:has(.pn-opt__input:focus-visible) {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 2px;
+}
+
+/* custom amount */
+.pn-opt__field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 12px;
+    color: #111;
+    font-weight: 700;
+}
+
+.pn-opt__text {
+    width: 110px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #9db0dc;
+    border-radius: 5px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-size: 15px;
+    text-align: right;
+}
+
+.pn-opt__text:disabled {
+    background: #f1f3f8;
+    color: #555;
+    cursor: pointer;
+}
+
+.pn-opt__text::placeholder {
+    color: #666;
+    font-weight: 400;
+}
+
+.pn-opt__text:focus {
+    outline: none;
+}
+
+.pn-opt__text:focus-visible {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 1px;
+}
+
+.pn-opt__text[aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.pn-error {
+    color: #b3261e;
+    font-size: 13px;
+}
+
+.pn-error:empty {
+    display: none;
+}
+
+/* Action bar at the end of the form (as in the design). Not sticky: the site
+   shell's `overflow-x: hidden` on <html>/<body> disables position: sticky. */
+.pn-bar {
+    position: relative;
+    margin: 30px -26px 0;
+    padding: 18px 26px 14px;
+    text-align: center;
+    background: linear-gradient(90deg, #fbf0fb 0%, #e6eefc 100%);
+    box-shadow: 0 -4px 14px rgba(20, 40, 110, 0.12);
+}
+
+.pn-bar__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.pn-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* `.loc` prefix beats the site-wide `button:focus { background:#fff }` rule */
+.loc .pn-btn--primary,
+.loc .pn-btn--primary:focus {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(90deg, #233f9f 0%, #182b7d 100%);
+}
+
+.loc .pn-btn--primary:hover {
+    filter: brightness(1.1);
+}
+
+.loc .pn-btn:focus {
+    outline: none;
+}
+
+.loc .pn-btn:focus-visible {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 2px;
+}
+
+.pn-btn--secondary {
+    border: 1px solid #555;
+    background: #eef1fb;
+    color: #222;
+}
+
+.pn-btn--secondary:hover,
+.pn-btn--secondary:focus {
+    color: #222;
+    background: #e2e8f8;
+    text-decoration: none;
+}
+
+.pn-bar__note {
+    margin-top: 12px;
+    color: #333;
+    font-size: 13px;
+}
+
+/* Narrow content column (desktop with sidebar) */
+@media (min-width: 768px) {
+    @container loc (max-width: 700px) {
+        .pn__paper {
+            padding: 26px 22px 28px;
+        }
+
+        .pn-sec + .pn-sec {
+            margin-left: -22px;
+            margin-right: -22px;
+            padding-left: 22px;
+            padding-right: 22px;
+        }
+
+        .pn-acct {
+            grid-template-columns: 66px minmax(0, 1fr);
+        }
+
+        .pn-acct__hd {
+            padding: 11px 16px;
+            font-size: 14px;
+        }
+
+        .pn-acct__opts {
+            padding: 12px 16px 14px;
+        }
+
+        .pn-opt__label,
+        .pn-opt__amt {
+            font-size: 15px;
+        }
+
+        .pn-opt__text {
+            width: 96px;
+        }
+    }
+}
+
+/* Mobile (<= 767px) -------------------------------------------------------- */
+@media (max-width: 767px) {
+    .pn__head {
+        margin: 0 -16px;
+        padding: 0 52px;
+    }
+
+    .pn__form {
+        margin: 0 -16px;
+        padding: 18px 16px 0;
+    }
+
+    .pn__slot {
+        display: none;
+    }
+
+    .pn__paper {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .pn-sec__title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .pn-sec + .pn-sec {
+        margin: 24px -16px 0;
+        padding: 12px 16px 0;
+        border-top: 1px solid #c9ccd4;
+    }
+
+    .pn-acct {
+        grid-template-columns: 62px minmax(0, 1fr);
+        padding-top: 18px;
+    }
+
+    .pn-pick__dot {
+        width: 28px;
+        height: 28px;
+    }
+
+    .pn-acct__hd {
+        padding: 12px 18px;
+    }
+
+    .pn-acct__label,
+    .pn-acct__num {
+        display: block;
+    }
+
+    .pn-acct__colon,
+    .pn-acct__label--desk {
+        display: none;
+    }
+
+    .pn-acct__label--mob {
+        display: inline;
+        color: #0a63b8;
+        font-weight: 600;
+    }
+
+    .pn-acct.is-active .pn-acct__label--mob {
+        color: #fff;
+    }
+
+    .pn-acct__num {
+        margin-top: 2px;
+        font-size: 18px;
+    }
+
+    .pn-acct__opts {
+        padding: 12px 14px 14px;
+    }
+
+    .pn-opt {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+    }
+
+    .pn-opt__label {
+        padding: 0 12px;
+        font-size: 15px;
+    }
+
+    .pn-opt__amt {
+        padding-right: 14px;
+        font-size: 15px;
+    }
+
+    .pn-opt--custom {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .pn-opt--custom .pn-opt__field {
+        grid-column: 2;
+        padding: 0 12px 10px;
+    }
+
+    .pn-opt__text {
+        width: 100%;
+    }
+
+    .pn-bar {
+        margin: 24px -16px 0;
+        padding: 14px 16px 12px;
+    }
+
+    .pn-bar__actions {
+        gap: 12px;
+    }
+
+    .pn-btn {
+        min-height: 50px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pn-acct__card {
+        transition: none;
+    }
+}

@@ -1,0 +1,1892 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang=""> <!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Pay Now | SBI Card</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <script type="text/javascript"> var lang = "en";</script>
+
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <link rel="shortcut icon" href="/creditcards/favicon.png">
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800,800italic"
+        rel="stylesheet" type="text/css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/Dogfalo/materialize@master/extras/noUiSlider/nouislider.css">
+        <script src="https://kit.fontawesome.com/ea16b2b73c.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" type="text/css" href="css/styles.css?rel=b60e77b9f8">
+    <link rel="stylesheet" type="text/css" href="css/component.css">
+    <link rel="stylesheet" type="text/css" href="css/insta-card.css">
+    <link rel="stylesheet" type="text/css" href="css/scroll.css">
+    <link rel="stylesheet" type="text/css" href="css/sbi-min.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
+
+</head>
+
+<body onunload="" class="overlay-opened">
+    <!--[if lt IE 9]>
+            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    <input type="hidden" class="b2b_omniture_role" value="USER">
+    <div class="wrapper">
+        <a href="#top" class="back-to-top hide"><span></span></a>
+        <header class="main-header">
+            <input type="hidden" value="" id="alertsctxPath">
+            <div class="ribbon clearfix">
+                <p class="today"><span class="icon date"></span>04 Sep 2020</p>
+                <section class="quickLink-wrapper">
+                    <a href="javascript:void(0);" class="nav-trigger" id="quickLink-nav">
+                        Quick Links
+                    </a>
+                    <!-- Display all the item from database start-->
+                    <ul id="ddList" class="contentHide">
+                        <li>
+                            <a id="profile-link-quick-link" onclick="setAnalyticsPost('My Profile');
+                submitForm('/creditcards/app/myprofile/contact-details-page', true);" href="javascript:void(0);">
+                                My Profile
+                            </a>
+                        </li>
+
+
+                        <li><a href="javascript:void(0);" onclick="submitForm('/creditcards/app/billdesk/utility-billpay', true);
+                                    setAnalyticsPost('Utility Bill Payment');">Utility Bill Payment</a></li>
+
+
+
+                        <li><a href="javascript:void(0);" onclick="submitForm('/creditcards/app/requests/opt-for-estatement-page', true);
+                                    setAnalyticsPost('Opt for e-statement');">Opt for e-statement</a></li>
+
+
+
+                        <li><a href="javascript:void(0);" onclick="submitForm('/creditcards/app/requests/report-stolen-page/0', true);
+                                    setAnalyticsPost('Report a Lost/Stolen Card');">Report a Lost/Stolen Card</a></li>
+
+
+                    </ul>
+
+                    <!-- Display all the item from database end-->
+                </section>
+            </div>
+            <nav class="top-nav">
+                <a href="javascript:void(0);" onclick="submitForm('/creditcards/app/dashboard', true);" class="logo">SBI
+                    Card</a>
+                <div class="mobile-user-info mobile-only">
+                    <!-- <a href="#" class="user-menu"> -->
+                    <a href="javascript:void(0);" class="user-menu">
+
+                        <span class="greet">Welcome</span>
+                        <div class="elips">FVESTAAOT SIT2</div>
+                        <span class="icon arrow-down"></span>
+                    </a>
+                    <div class="userDetail">
+                        <div>Last Login: 02 Sep 2020, 07.11 PM</div>
+                        <div>Email: <span id="email-address">SIXXXXXX@EMAIL.COM</span></div>
+                        <div>Mobile: <span id="mobile-number">XXXXXX2300</span></div>
+                        <p class="contactLnk"><a href="javascript:void(0);"
+                                onclick="submitForm('/creditcards/app/myprofile/contact-details-page', true);"
+                                class="secondary">Update</a></p>
+                    </div>
+                </div>
+                <ul class="menu retail-menu-list">
+                    <li><a href="javascript:void(0);"></a></li>
+                    <li class="alert-list-menu" style="visibility: visible; pointer-events: auto;"><a
+                            href="javascript:void(0);"><span class="alert-unreadcount"
+                                style="background: rgb(250, 16, 23);">1</span>My Alert</a><span
+                            class="icon arrwImg"></span></li>
+
+                    <li><a onclick="setAnalyticsPost('Contact Us');" href="/creditcards/app/dashboard/contact-us"
+                            target="_blank">Contact Us</a></li>
+
+                    <li>
+
+                        <!--code for logout button-->
+
+                        <div class="modal-overlay csat-modal-container" id="logout-content">
+                            <section class="modal csat-modal-content" id="csat-feedback-popup"
+                                style="margin-top: -267.5px;">
+                                <div class="modal-wrap">
+                                    <span id="csat-image" onclick="showFullbody();
+                                                closeModalPopup($(this));
+                                                sessionStorage.clear();
+                                                logoutForm.submit();
+                                                setAnalyticsPost('Log out');">X</span>
+                                    <h2 class="modal-title">Customer Feedback</h2>
+                                </div>
+                                <section class="content">
+                                    <p>Your opinion matters!</p>
+                                    <p>Take a few minutes to fill out our survey to help us enhance your experience</p>
+                                </section>
+                                <div class="feed-buttons">
+                                    <div class="take-feedback-content">
+                                        <button id="start-button-content" class="custom-start-button">Start</button>
+                                    </div>
+                                    <div class="later-link">
+                                        <a href="javascript:void(0);" data-dismiss="modal" id="Maybe-button-content"
+                                            onclick="closeModalPopup($(this));
+                                                    setAnalyticsPost('Log out');">Maybe Later</a>
+                                    </div>
+                                </div>
+
+                            </section>
+                        </div>
+
+                        <!--Modal for feedback-->
+                        <div class="modal-overlay csat-modal-container" id="open-modal-content">
+                            <section class="modal csat-modal-content" style="margin-top: -267.5px;">
+                                <div class="modal-wrap">
+                                    <div class="modal-heading">
+                                        <span class="logout-popup-x-csat" id="csat-image" onclick="closeModalPopup($(this));
+                                                    setAnalyticsPost('Log out');
+                                                  ">X</span>
+                                        <h2 class="modal-title">Customer Feedback</h2>
+                                    </div>
+                                    <div id="feedback-star-content" class="feed-back-star-wrap">
+                                        <div class="question-wrap">
+                                            <div class="csat-star-content">
+                                                <div id="first-question" class="question-eading">
+
+                                                </div>
+
+
+
+                                                <div>
+                                                    <div class="rating-stars text-center">
+                                                        <ul id="stars">
+                                                            <li class="star" title="Poor" data-value="1">
+                                                                <i class="fa fa-star fa-fw"></i>
+                                                            </li>
+                                                            <li class="star" title="Bad" data-value="2">
+                                                                <i class="fa fa-star fa-fw"></i>
+                                                            </li>
+                                                            <li class="star" title="Average" data-value="3">
+                                                                <i class="fa fa-star fa-fw"></i>
+                                                            </li>
+                                                            <li class="star" title="Good" data-value="4">
+                                                                <i class="fa fa-star fa-fw"></i>
+                                                            </li>
+                                                            <li class="star" title="Excellent" data-value="5">
+                                                                <i class="fa fa-star fa-fw"></i>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="expanded-content" class="csat-expanded-content"
+                                                style="display: none;">
+                                                <div class="success-box">
+                                                    <div class="clearfix-csat"></div>
+                                                    <div class="text-message-csat"></div>
+                                                    <div class="clearfix-csat"></div>
+                                                </div>
+                                                <div class="csat-star-content" id="ques1">
+                                                    <div class="question-content last-inter">
+                                                        <p>Sincere apologies for the bad experience. What should we work
+                                                            upon to improve your
+                                                            experience next time?</p>
+                                                        <div class="question-content-buttons">
+                                                            <button type="button">Options available</button>
+                                                            <button type="button">Responsiveness of pages</button>
+                                                            <button type="button">User friendliness</button>
+                                                            <button id="otherButton-csat">Other</button>
+                                                            <div id="other-option-section"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="submit-feedback rat-show">
+                                                    <button id="modal-cancel-button" class="logout-popup-x-csat"
+                                                        onclick="closeModalPopup($(this));
+                                                                setAnalyticsPost('Log out');">Cancel</button>
+                                                    <button id="modal-start-button" class="review-submit"
+                                                        disabled="disabled">Submit</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!--Code for thank you page-->
+                        <div class="modal-overlay csat-modal-container" id="Thank-you-content">
+                            <section class="modal csat-modal-content" id="csat-thankyou-modal"
+                                style="margin-top: -267.5px;">
+
+                                <span id="csat-image" onclick="closeModalPopup($(this));
+                                          ">X</span>
+                                <div class="modal-wrap">
+                                    <figure class="cta-img">
+                                        <img src="/creditcards/resources/img/tick.png" id="tick-image">
+                                    </figure>
+                                    <h2 class="modal-title">Thank you!</h2>
+                                    <p class="thankyou-paragraph">Thank you for the feedback. We will act on the same to
+                                        ensure better<br>
+                                        customer experience going forward.
+                                    </p>
+                                </div>
+                            </section>
+                        </div>
+
+                        <a href="javascript:void(0);" id="logoutButtonId" onclick="">Log out</a>
+                        <form action="/creditcards/j_spring_security_logout" method="POST" name="logoutForm">
+                            <input type="hidden" name="" value="">
+                            <input type="hidden" name="synchronizerToken" value="TIR7v6eBuzNlK3PekSTOvLHjj2uxRcqibhmf">
+                        </form>
+                    </li>
+                </ul>
+
+                <div class="alert-list-container" id="alert-content" style="display: none;">
+                    <div class="alert-list-wrap">
+                        <div id="new-alert-block">
+                            <h3>New</h3>
+                            <div class="alert-container unreadClass" id="alert_1560492140332" iscritical="false"
+                                alertsection="New" repeatcount="1" isreadflag="false" channel="website"
+                                isctasisplay="undefined"
+                                clickattr="'alert_1560492140332','You are eligible for a higher credit limit. Click on "
+                                increase="" now"="" to="" your="" credit="" limit="" immediately.',,,1,true"=""
+                                alert-displaytype="alert" alert-orgid="101"><span
+                                    class="icon creditLimitIncrease"></span> <span class="alertImgContainer"></span>
+                                <span class="alertTxtContainer"><span class="alert-tittle">Increase your Credit
+                                        Limit</span> <span class="alert-desc"
+                                        alert-data-desc="You are eligible for a higher credit limit. Click on "
+                                        increase="" now"="" to="" your="" credit="" limit="" immediately."="">You are
+                                        eligible for a higher credit limit. Click on "Increase Now" to increa...</span>
+                                    <span class="alert-startDate">05 Feb, 2019</span></span>
+                                <div class="alert-cta-block"> <a data-id="alert_1560492140332cta1"
+                                        href="javascript:void(0);"
+                                        class="btn-cta-1 button primary alertButton-clickToProceed"
+                                        alertctatype="ACTION" channelname="website"
+                                        onclick="submitForm('/creditcards/app/benefits/clip-page', true);
+                                        setAnalyticsCTAClick('Increase Now', 'alert_1560492140332', '/creditcards/app/benefits/clip-page');">Increase Now</a> <a
+                                        data-id="alert_1560492140332cta2" href="javascript:void(0);"
+                                        class="button primary alertButton-clickToProceed alerts-later-cta"
+                                        alertctatype="LATER" channelname="website"
+                                        onclick="setAnalyticsCTAClick('Later', 'alert_1560492140332', );">Later</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="earlier-alert-block">
+                            <h3>Earlier</h3>
+                        </div>
+                    </div>
+                    <div id="view-all-alert">
+                        <h4>
+                            <a href="javascript:void(0);" data-href="/creditcards/app/page/request/AnN/"
+                                onclick="submitForm('/creditcards/app/page/request/AnN/', true);">
+                                View All</a>
+                        </h4>
+
+                    </div>
+                </div>
+
+            </nav>
+
+
+
+
+            <input type="hidden" class="checkAANEligibilty" value="true">
+
+
+            <div class="mobile-menu mobile-only">
+
+
+                <ul class="primary-links">
+                    <li id="dashboard" style="width: 32%;">
+                        <a href="/creditcards/app/rewards/rewards-summary" class="nav-trigger">
+                            <span class="icon dashboard"></span>
+
+                        </a>
+                        <a class="nav-trigger mobile-link-only">
+                            Quick Contact
+                        </a>
+                    </li>
+
+
+                    <li class="alert-list-menu" style="width: 32%; visibility: visible; pointer-events: auto;">
+                        <a href="javascript:void(0);" class="myalert-mobile-link">
+
+                            <em class="alert-unreadcount" style="background: rgb(250, 16, 23);">1</em>
+
+                            <span class="icon notify"></span>
+                            My Alert
+                        </a>
+                    </li>
+                    <li style="width: 32%;">
+                        <a href="javascript:void(0);" class="logout-link">
+                            <span class="icon logout"></span>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+
+
+
+
+                <nav class="navigation">
+                    <div class="block">
+                        <ul class="side-menu">
+                            <input type="hidden" name="unreadMailCount" value="0">
+
+                            <li>
+
+
+                                <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                            setAnalyticsPost('My Accounts')">
+                                    <span class="icon user"></span>
+                                    My Accounts
+
+                                    <span class="arrow"></span>
+                                </a>
+
+
+
+
+                                <ul class="child-node">
+
+
+                                    <li data-val="Card Statements">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/card-statements-page" onclick="submitForm('/creditcards/app/myaccount/card-statements-page', true);
+                                                    setAnalyticsPost('Card Statements')">Card Statements</a>
+                                    </li>
+
+
+
+                                    <li data-val="Unbilled Transactions">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/unbilled-txn-page" onclick="submitForm('/creditcards/app/myaccount/unbilled-txn-page', true);
+                                                    setAnalyticsPost('Unbilled Transactions')">Unbilled
+                                            Transactions</a>
+                                    </li>
+
+
+
+                                    <li data-val="Transaction History">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/transaction-history-page" onclick="submitForm('/creditcards/app/myaccount/transaction-history-page', true);
+                                                    setAnalyticsPost('Transaction History')">Transaction History</a>
+                                    </li>
+
+
+
+                                    <li data-val="Payment History">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/payment-history-page" onclick="submitForm('/creditcards/app/myaccount/payment-history-page', true);
+                                                    setAnalyticsPost('Payment History')">Payment History</a>
+                                    </li>
+
+
+
+                                    <li data-val="Add-on Card Details">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/addon-card_detail-page/0" onclick="submitForm('/creditcards/app/myaccount/addon-card_detail-page/0', true);
+                                                    setAnalyticsPost('Add-on Card Details')">Add-on Card Details</a>
+                                    </li>
+
+
+
+                                    <li data-val="Spend Analyzer">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/spend-analyzer" onclick="submitForm('/creditcards/app/myaccount/spend-analyzer', true);
+                                                    setAnalyticsPost('Spend Analyzer')">Spend Analyzer</a>
+                                    </li>
+
+
+
+                                    <li data-val="Manage PIN">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/myaccount/manage-pin-page" onclick="submitForm('/creditcards/app/myaccount/manage-pin-page', true);
+                                                    setAnalyticsPost('Manage PIN')">Manage PIN</a>
+                                    </li>
+
+
+
+                                    <li data-val="Submit KYC Documents">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/requests/know-your-customer" onclick="submitForm('/creditcards/app/requests/know-your-customer', true);
+                                                    setAnalyticsPost('Submit KYC Documents')">Submit KYC Documents</a>
+                                    </li>
+
+
+                                </ul>
+
+                            </li>
+                            <li>
+
+
+                                <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                            setAnalyticsPost('Benefits')">
+                                    <span class="icon thumb"></span>
+                                    Benefits
+
+                                    <span class="arrow"></span>
+                                </a>
+
+
+
+
+                                <ul class="child-node">
+
+
+                                    <li data-val="Balance Transfer on EMI">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/benefits/balance-transfer-emi" onclick="submitForm('/creditcards/app/benefits/balance-transfer-emi', true);
+                                                    setAnalyticsPost('Balance Transfer on EMI')">Balance Transfer on
+                                            EMI</a>
+                                    </li>
+
+
+
+                                    <li data-val="Balance Transfer">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/benefits/balance-transfer" onclick="submitForm('/creditcards/app/benefits/balance-transfer', true);
+                                                    setAnalyticsPost('Balance Transfer')">Balance Transfer</a>
+                                    </li>
+
+
+
+                                    <li data-val="Encash">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/benefits/encash"
+                                            onclick="submitForm('/creditcards/app/benefits/encash', true);
+                                                    setAnalyticsPost('Encash')">Encash</a>
+                                    </li>
+
+
+
+                                    <li data-val="Easy Money">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/benefits/easy-money-draft" onclick="submitForm('/creditcards/app/benefits/easy-money-draft', true);
+                                                    setAnalyticsPost('Easy Money')">Easy Money</a>
+                                    </li>
+
+
+
+                                    <li data-val="Flexipay">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/benefits/flexipay"
+                                            onclick="submitForm('/creditcards/app/benefits/flexipay', true);
+                                                    setAnalyticsPost('Flexipay')">Flexipay</a>
+                                    </li>
+
+
+
+                                    <li data-val="Card Upgrade">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/benefits/flip-page"
+                                            onclick="submitForm('/creditcards/app/benefits/flip-page', true);
+                                                    setAnalyticsPost('Card Upgrade')">Card Upgrade</a>
+                                    </li>
+
+
+
+                                    <li data-val="Credit Limit Increase">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/benefits/clip-page"
+                                            onclick="submitForm('/creditcards/app/benefits/clip-page', true);
+                                                    setAnalyticsPost('Credit Limit Increase')">Credit Limit
+                                            Increase</a>
+                                    </li>
+
+
+
+                                    <li data-val="Foreclosure">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/benefits/foreclosure"
+                                            onclick="submitForm('/creditcards/app/benefits/foreclosure', true);
+                                                    setAnalyticsPost('Foreclosure')">Foreclosure</a>
+                                    </li>
+
+
+
+                                    <li data-val="Track Booked Offers">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/benefits/track-booked-offers" onclick="submitForm('/creditcards/app/benefits/track-booked-offers', true);
+                                                    setAnalyticsPost('Track Booked Offers')">Track Booked Offers</a>
+                                    </li>
+
+
+
+
+                                </ul>
+
+                            </li>
+
+
+                            <li>
+
+
+
+                                <a href="javascript:void(0);" data-href="/creditcards/app/billdesk/utility-billpay"
+                                    target="" onclick="submitForm('/creditcards/app/billdesk/utility-billpay', true);
+                                            setAnalyticsPost('Utility Bill Payment')">
+                                    <span class="icon bill"></span>
+                                    Utility Bill Payment
+                                </a>
+
+
+
+                            </li>
+
+                            <li><a href="#"><span class="icon star"></span>Multicarding<span class="arrow"></span></a>
+                            </li>
+
+                            <li><a href="javascript:void(0);" data-href="/creditcards/app/offers/summary" target=""
+                                    onclick="submitForm('/creditcards/app/offers/summary', true);
+                                        setAnalyticsPost('Offers')">
+                                    <span class="icon cards"></span>
+                                    Offers
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                            setAnalyticsPost('Rewards')">
+                                    <span class="icon rewards"></span>
+                                    Rewards
+
+                                    <span class="arrow"></span>
+                                </a>
+
+
+                                <ul class="child-node">
+
+
+                                    <li data-val="Reward Summary">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/rewards/rewards-summary" onclick="submitForm('/creditcards/app/rewards/rewards-summary', true);
+                                                    setAnalyticsPost('Reward Summary')">Reward Summary</a>
+                                    </li>
+
+
+
+                                    <li data-val="Redeem Rewards">
+                                        <a href="javascript:void(0);" data-href="/creditcards/app/rewards/catalog"
+                                            onclick="submitForm('/creditcards/app/rewards/catalog', true);
+                                                    setAnalyticsPost('Redeem Rewards')">Redeem Rewards</a>
+                                    </li>
+
+
+
+                                    <li data-val="Redemption History">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/rewards/redemption-history" onclick="submitForm('/creditcards/app/rewards/redemption-history', true);
+                                                    setAnalyticsPost('Redemption History')">Redemption History</a>
+                                    </li>
+
+
+                                </ul>
+
+                            </li>
+
+
+                            <li class="active"> <a href="javascript:void(0);"><span class="icon card-app"></span>
+                                    Services<span class="arrow"></span></a>
+
+                                <ul class="child-node">
+
+                                    <li> <a href="javascript:void(0);">Report a Lost/Stolen Card</a></li>
+                                    <li> <a href="javascript:void(0);">Re-issue/Replace Card</a></li>
+                                    <li> <a href="javascript:void(0);">WhatsApp Connect</a></li>
+                                    <li> <a href="javascript:void(0);">Request for a Duplicate Statement</a></li>
+                                    <li> <a href="javascript:void(0);">Card Activation</a></li>
+                                    <li> <a href="javascript:void(0);">Track Service Request</a></li>
+                                    <li> <a href="javascript:void(0);">Opt for e-statement</a></li>
+                                    <li> <a href="javascript:void(0);">Add-on Card</a></li>
+                                    <li> <a href="javascript:void(0);">International Number Update</a></li>
+                                    <li class="active"> <a href="javascript:void(0);">Credit balance refund</a></li>
+                                    <li> <a href="javascript:void(0);">OTP for IVR/Moto</a></li>
+                                    <li> <a href="javascript:void(0);">Dispute Transaction</a></li>
+                                    <li> <a href="javascript:void(0);">Track Dispute</a></li>
+                                    <li> <a href="javascript:void(0);">Manage Tokenized Payments</a></li>
+                                    <li> <a href="javascript:void(0);">Manage Card Usage</a></li>
+
+
+
+                                </ul>
+
+                            </li>
+
+                            <li>
+
+
+                                <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                            setAnalyticsPost('Insurance ')">
+                                    <span class="icon insuranceIcon"></span>
+                                    Insurance
+
+                                    <span class="arrow"></span>
+                                </a>
+
+
+
+
+                                <ul class="child-node">
+
+
+                                    <li data-val="Card Protection">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/card-protection"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/card-protection', true);
+                                                    setAnalyticsPost('Card Protection')">Card Protection</a>
+                                    </li>
+
+
+
+                                    <li data-val="Health Insurance">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/health-insurance"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/health-insurance', true);
+                                                    setAnalyticsPost('Health Insurance')">Health Insurance</a>
+                                    </li>
+
+
+
+                                    <li data-val="Additional Health Cover">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/additional-health-cover"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/additional-health-cover', true);
+                                                    setAnalyticsPost('Additional Health Cover')">Additional Health
+                                            Cover</a>
+                                    </li>
+
+
+
+                                    <li data-val="Personal Accident Insurance">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/personal-accident-insurance"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/personal-accident-insurance', true);
+                                                    setAnalyticsPost('Personal Accident Insurance')">Personal Accident
+                                            Insurance</a>
+                                    </li>
+
+
+
+                                    <li data-val="Motor Insurance">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/motor-insurance"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/motor-insurance', true);
+                                                    setAnalyticsPost('Motor Insurance')">Motor Insurance</a>
+                                    </li>
+
+
+
+                                    <li data-val="Life Insurance">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/life-insurance"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/life-insurance', true);
+                                                    setAnalyticsPost('Life Insurance')">Life Insurance</a>
+                                    </li>
+
+
+
+                                    <li data-val="Other Plans">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/insurance/products/category/other-plans"
+                                            onclick="submitForm('/creditcards/app/insurance/products/category/other-plans', true);
+                                                    setAnalyticsPost('Other Plans')">Other Plans</a>
+                                    </li>
+
+
+                                </ul>
+
+                            </li>
+
+                            <li>
+
+
+                                <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                            setAnalyticsPost('MailBox')">
+                                    <span class="icon webform"></span>
+                                    MailBox
+
+                                    <span class="arrow"></span>
+                                    <sup class="unReadClass">&nbsp;0</sup></a>
+
+
+
+
+                                <ul class="child-node">
+
+
+                                    <li data-val="Compose">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/webform/webform-interaction" onclick="submitForm('/creditcards/app/webform/webform-interaction', true);
+                                                    setAnalyticsPost('Compose')">Compose</a>
+                                    </li>
+
+
+
+                                    <li data-val="My Interactions">
+                                        <a href="javascript:void(0);"
+                                            data-href="/creditcards/app/webform/webform-interaction-inbox" onclick="submitForm('/creditcards/app/webform/webform-interaction-inbox', true);
+                                                    setAnalyticsPost('My Interactions')">My Interactions</a>
+                                    </li>
+
+
+                                </ul>
+
+                            </li>
+
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+
+            <!--code for logout button-->
+
+            <div class="modal-overlay csat-modal-container" id="logout-content-popup">
+                <section class="modal csat-modal-content" id="csat-feedback-popup" style="margin-top: -267.5px;">
+                    <div class="modal-wrap">
+                        <span class="logout-popup-x-csat" id="csat-image" onclick="closeModalPopup($(this));
+                                    setAnalyticsPost('Log out');">X</span>
+                        <h2 class="modal-title">Customer Feedback</h2>
+                    </div>
+                    <section class="content">
+                        <p>Your opinion matters!</p>
+                        <p>Take a few minutes to fill out our survey to help us enhance your experience</p>
+                    </section>
+                    <div class="feed-buttons">
+                        <div class="take-feedback-content">
+                            <button id="start-button-content" class="custom-start-button"
+                                onclick="closeModalPopup($(this));">Start</button>
+                        </div>
+                        <div class="later-link">
+                            <a href="javascript:void(0);" data-dismiss="modal" class="logout-popup-x-csat"
+                                onclick="setAnalyticsPost('Log out');">Maybe Later</a>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!--Modal for feedback-->
+            <div class="modal-overlay csat-modal-container" id="open-modal-content-popup">
+                <section class="modal csat-modal-content" style="margin-top: -267.5px;">
+                    <div class="modal-wrap">
+                        <div class="modal-heading">
+                            <span class="logout-popup-x-csat" id="csat-image" onclick="closeModalPopup($(this));
+                                        setAnalyticsPost('Log out');
+                                      ">X</span>
+                            <h2 class="modal-title">Customer Feedback</h2>
+                        </div>
+                        <div id="feedback-star-content" class="feed-back-star-wrap">
+                            <div class="question-wrap">
+                                <div class="csat-star-content">
+                                    <div id="first-question-mobile" class="question-eading">
+
+                                    </div>
+
+
+
+                                    <div>
+                                        <div class="rating-stars text-center">
+                                            <ul id="stars">
+                                                <li class="star" title="Poor" data-value="1">
+                                                    <i class="fa fa-star fa-fw"></i>
+                                                </li>
+                                                <li class="star" title="Bad" data-value="2">
+                                                    <i class="fa fa-star fa-fw"></i>
+                                                </li>
+                                                <li class="star" title="Average" data-value="3">
+                                                    <i class="fa fa-star fa-fw"></i>
+                                                </li>
+                                                <li class="star" title="Good" data-value="4">
+                                                    <i class="fa fa-star fa-fw"></i>
+                                                </li>
+                                                <li class="star" title="Excellent" data-value="5">
+                                                    <i class="fa fa-star fa-fw"></i>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="expanded-content" class="csat-expanded-content" style="display: none;">
+                                    <div class="success-box">
+                                        <div class="clearfix-csat"></div>
+                                        <div class="text-message-csat"></div>
+                                        <div class="clearfix-csat"></div>
+                                    </div>
+                                    <div class="csat-star-content" id="ques1">
+                                        <div class="question-content last-inter">
+                                            <p>Sincere apologies for the bad experience. What should we work upon to
+                                                improve your
+                                                experience next time?</p>
+                                            <div class="question-content-buttons">
+                                                <button type="button">Options available</button>
+                                                <button type="button">Responsiveness of pages</button>
+                                                <button type="button">User friendliness</button>
+                                                <button id="otherButton-csat">Other</button>
+                                                <div id="other-option-section"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="submit-feedback rat-show">
+                                        <button id="modal-cancel-button" class="logout-popup-x-csat"
+                                            onclick="setAnalyticsPost('Log out');">Cancel</button>
+                                        <button id="modal-start-button" class="review-submit"
+                                            disabled="disabled">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!--Code for thank you page-->
+            <div class="modal-overlay csat-modal-container" id="Thank-you-content-mobilepopup">
+                <section class="modal csat-modal-content" id="csat-thankyou-modal" style="margin-top: -267.5px;">
+                    <span class="logout-popup-x-csat" id="csat-image" onclick="closeModalPopup($(this));">X</span>
+                    <div class="modal-wrap">
+                        <figure class="cta-img">
+                            <img src="/creditcards/resources/img/tick.png" id="tick-image">
+                        </figure>
+                        <h2 class="modal-title">Thank you!</h2>
+                        <p class="thankyou-paragraph">Thank you for the feedback. We will act on the same to ensure
+                            better<br>
+                            customer experience going forward.
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+
+            <!--#include virtual="mobile-menu.shtml" -->
+
+            <!-- SESSION TIMOUT -->
+
+
+
+            <input type="hidden" id="idleTimeLimit" value="20">
+            <input type="hidden" id="dialogDisplayLimit" value="10">
+            <input type="hidden" id="dialogTitle" value="Session Expiration">
+            <input type="hidden" id="dialogText"
+                value="Because you have been inactive, your session is about to expire.">
+            <input type="hidden" id="dialogClass" value="session-timeOut">
+            <input type="hidden" id="sessionDialog" value="session-dialog">
+            <input type="hidden" id="redirectUrl" value="/creditcards/app/user/login/error/invalidSession">
+            <input type="hidden" id="timeRemaining" value="Time remaining:">
+            <input type="hidden" id="stayLoggedIn" value="Stay Logged In">
+            <input type="hidden" id="logOutNow" value="Log Out Now">
+            <input type="hidden" id="alive_url" value="/creditcards/app/user/keepalive">
+            <input type="hidden" id="logout_url" value="/creditcards/j_spring_security_logout">
+            <input type="hidden" id="loggedout_url" value="/creditcards/app/user/loggedout">
+            <input type="hidden" id="b2b_role_id" value="USER">
+            <input type="hidden" id="alert_dropdown_limit" value="5">
+            <input type="hidden" id="alert_retry_count" value="3">
+            <input type="hidden" id="getAlertDataFlag" value="Y">
+            <input type="hidden" id="isEligibleAlerts" class="checkAANEligibilty" value="true">
+
+
+
+
+        </header>
+
+        <!-- Disclaimer -->
+        <div class="modal-overlay disclaimer-popup" id="disclaimer">
+            <section class="modal">
+                <div class="modal-wrap">
+                    <header>
+
+
+                        <img src="/creditcards/resources/img/logo.png">
+
+
+
+                        <h2 class="modal-title">Disclaimer</h2>
+                    </header>
+                    <section class="content">
+                        <p>You are being re-directed to a third party site. Please acknowledge the disclaimer before
+                            proceeding further.</p>
+                        <p>You are about to access a site, the accuracy or completeness of the materials or the
+                            reliability of any advice, opinion, statement or other information displayed or distributed
+                            through it, is not warranted by SBICPSL and shall be solely be construed to be set forth by
+                            the third party.</p>
+                        <p>You will access this site solely for the payment of your bills and you acknowledge that any
+                            reliance on any opinion, advice, statement, memorandum, or information available on the site
+                            shall be at your sole risk and consequences. </p>
+                        <p>SBICPSL and its affiliates, subsidiaries, employees, officers, directors and agents,
+                            expressly disclaim any liability for any deficiency in the services of the service provider
+                            whose site you are about to access. Neither SBICPSL nor any of its affiliates nor their
+                            directors, officers and employees will be liable to or have any responsibility of any kind
+                            for any loss that you incur in the event of any deficiency in the services of the service
+                            provider, failure or disruption of the site of the service provider, or resulting from the
+                            act or omission of any other party involved in making this site or the data contained
+                            therein available to you, or from any other cause relating to your access to, inability to
+                            access, or use of the site or these materials in accordance thereto SBICSPL and all its
+                            related parties described hereinabove stand indemnified from all proceedings or matters
+                            arising thereto.</p>
+                    </section>
+                    <div class="modal-content clearfix" id="billPayProceedBtns">
+
+                        <div class="button-wrap" id="appendPayNowForm"></div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- refer a friend start  -->
+        <!-- popup open -->
+        <div class="modal-overlay referAfriend-overlay" id="referFriend-popup">
+            <section class="modal">
+                <div class="close">X</div>
+                <div class="modal-wrap">
+                    <div class="refer-page">
+
+
+
+                        <script>
+                            var referData = {
+                                "NameParam": 'Name',
+                                "NameParamToolTip": 'Enter the name of the person you wish to refer. Please enter only alphabets. You cannot enter numbers or special characters in this field.',
+                                "MobileParam": 'Mobile Number',
+                                "MobileParamToolTip": 'Enter the 10-digit mobile number of the person you wish to refer. You cannot enter special characters in this field.',
+                                "EmailParam": 'Email',
+                                "EmailParamToolTip": 'Enter the email ID of the person, you wish to refer.',
+                                "CityParam": 'City',
+                                "cityNames": ''
+                            }
+                        </script>
+                        <section class="refer">
+                            <section class="main-wrap">
+                                <h2>Refer your friends &amp; get upto <em class="WebRupee">Rs.</em>500 Cashback per
+                                    referral</h2>
+                                <span>You can refer up to 5 friends to SBI Card at one go.</span>
+                            </section>
+                            <section class="main-wrap">
+
+                                <div class="button-wrap">
+                                    <input type="button" class="button primary" id="add-row" value="Add Row">
+
+                                </div>
+                            </section>
+                            <section class="main-wrap">
+                                <div class="mandatory-fld-msg">All fields are mandatory unless otherwise mentioned.
+                                </div>
+                                <form action="#" data-href="/creditcards/app/refer/submit-refer-page" id="refer-from"
+                                    name="refer-from" method="POST" novalidate="novalidate">
+                                    <div class="row-container">
+                                        <ul class="form-field-list ">
+                                            <li>
+                                                <div class="field-wrap"><label class="refer-lable"
+                                                        for="name">Name</label><input type="text" name="name-1"
+                                                        onkeypress="return referAFriendValidator(event);" maxlength="50"
+                                                        class="name" id="name-1" aria-required="true">
+                                                    <article class="tooltip-hr tooltip-card">
+                                                        <p>Enter the name of the person you wish to refer. Please enter
+                                                            only alphabets. You cannot enter numbers or special
+                                                            characters in this field.</p>
+                                                    </article>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="field-wrap"><label class="refer-lable" for="mobile">Mobile
+                                                        Number</label><input type="text" name="mobile-1"
+                                                        class="mobile only-numeric" id="mobile-1" value=""
+                                                        maxlength="10" aria-required="true">
+                                                    <article class="tooltip-hr tooltip-card">
+                                                        <p>Enter the 10-digit mobile number of the person you wish to
+                                                            refer. You cannot enter special characters in this field.
+                                                        </p>
+                                                    </article>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="field-wrap"><label class="refer-lable"
+                                                        for="mailAdd">Email</label><input type="text" name="email-1"
+                                                        maxlength="50" onkeypress="return emailValidator(event);"
+                                                        class="emailAdd" id="email-1" aria-required="true">
+                                                    <article class="tooltip-hr tooltip-card">
+                                                        <p>Enter the email ID of the person, you wish to refer.</p>
+                                                    </article>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="field-wrap"><label class="refer-lable"
+                                                        for="city">City</label>
+                                                    <div class="fancy-select-wrap">
+                                                        <div class="fancy-select"><select class="fancy city fancified"
+                                                                name="city-1" id="city-1" autocomplete="off"
+                                                                aria-required="true"
+                                                                style="width: 1px; height: 1px; display: block; position: absolute; top: 0px; left: 0px; opacity: 0;">
+                                                                <option value="">Select City</option>
+                                                                <option value="Agra">Agra</option>
+                                                                <option value="Ahmedabad">Ahmedabad</option>
+                                                                <option value="Amrawati">Amrawati</option>
+                                                                <option value="Aurangabad">Aurangabad</option>
+                                                                <option value="Bangalore">Bangalore</option>
+                                                                <option value="Baroda">Baroda</option>
+                                                                <option value="Bhillai">Bhillai</option>
+                                                                <option value="Bhopal">Bhopal</option>
+                                                                <option value="Bhubaneshwar">Bhubaneshwar</option>
+                                                                <option value="Bokaro">Bokaro</option>
+                                                                <option value="Chandigarh">Chandigarh</option>
+                                                                <option value="Chennai">Chennai</option>
+                                                                <option value="Cochin">Cochin</option>
+                                                                <option value="Coimbatore">Coimbatore</option>
+                                                                <option value="Cuttack">Cuttack</option>
+                                                                <option value="Dehradun">Dehradun</option>
+                                                                <option value="Delhi-NCR">Delhi-NCR</option>
+                                                                <option value="Dhanbad">Dhanbad</option>
+                                                                <option value="Goa">Goa</option>
+                                                                <option value="Guwahati">Guwahati</option>
+                                                                <option value="Hyderabad">Hyderabad</option>
+                                                                <option value="Indore">Indore</option>
+                                                                <option value="Jabalpur">Jabalpur</option>
+                                                                <option value="Jaipur">Jaipur</option>
+                                                                <option value="Jalandhar">Jalandhar</option>
+                                                                <option value="Jamshedpur">Jamshedpur</option>
+                                                                <option value="Kakinada">Kakinada</option>
+                                                                <option value="Kanpur">Kanpur</option>
+                                                                <option value="Kolhapur">Kolhapur</option>
+                                                                <option value="Kolkata">Kolkata</option>
+                                                                <option value="Lucknow">Lucknow</option>
+                                                                <option value="Ludhiana">Ludhiana</option>
+                                                                <option value="Madurai">Madurai</option>
+                                                                <option value="Mangalore">Mangalore</option>
+                                                                <option value="Mumbai">Mumbai</option>
+                                                                <option value="Mysore">Mysore</option>
+                                                                <option value="Nagpur">Nagpur</option>
+                                                                <option value="Nasik">Nasik</option>
+                                                                <option value="Nellore">Nellore</option>
+                                                                <option value="Patiala">Patiala</option>
+                                                                <option value="Patna">Patna</option>
+                                                                <option value="Pondicherry">Pondicherry</option>
+                                                                <option value="Pune">Pune</option>
+                                                                <option value="Raipur">Raipur</option>
+                                                                <option value="Rajamundhry">Rajamundhry</option>
+                                                                <option value="Ranchi">Ranchi</option>
+                                                                <option value="Rourkela">Rourkela</option>
+                                                                <option value="Shimla">Shimla</option>
+                                                                <option value="Surat">Surat</option>
+                                                                <option value="Tirupati">Tirupati</option>
+                                                                <option value="Trichy">Trichy</option>
+                                                                <option value="Trivandrum">Trivandrum</option>
+                                                                <option value="Updaipur">Updaipur</option>
+                                                                <option value="Vijayawada">Vijayawada</option>
+                                                                <option value="Vizag">Vizag</option>
+                                                            </select>
+                                                            <div class="trigger">Select City</div>
+                                                            <ul class="options">
+                                                                <li data-id="undefined" data-raw-value="Agra">Agra</li>
+                                                                <li data-id="undefined" data-raw-value="Ahmedabad">
+                                                                    Ahmedabad</li>
+                                                                <li data-id="undefined" data-raw-value="Amrawati">
+                                                                    Amrawati</li>
+                                                                <li data-id="undefined" data-raw-value="Aurangabad">
+                                                                    Aurangabad</li>
+                                                                <li data-id="undefined" data-raw-value="Bangalore">
+                                                                    Bangalore</li>
+                                                                <li data-id="undefined" data-raw-value="Baroda">Baroda
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Bhillai">Bhillai
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Bhopal">Bhopal
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Bhubaneshwar">
+                                                                    Bhubaneshwar</li>
+                                                                <li data-id="undefined" data-raw-value="Bokaro">Bokaro
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Chandigarh">
+                                                                    Chandigarh</li>
+                                                                <li data-id="undefined" data-raw-value="Chennai">Chennai
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Cochin">Cochin
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Coimbatore">
+                                                                    Coimbatore</li>
+                                                                <li data-id="undefined" data-raw-value="Cuttack">Cuttack
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Dehradun">
+                                                                    Dehradun</li>
+                                                                <li data-id="undefined" data-raw-value="Delhi-NCR">
+                                                                    Delhi-NCR</li>
+                                                                <li data-id="undefined" data-raw-value="Dhanbad">Dhanbad
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Goa">Goa</li>
+                                                                <li data-id="undefined" data-raw-value="Guwahati">
+                                                                    Guwahati</li>
+                                                                <li data-id="undefined" data-raw-value="Hyderabad">
+                                                                    Hyderabad</li>
+                                                                <li data-id="undefined" data-raw-value="Indore">Indore
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Jabalpur">
+                                                                    Jabalpur</li>
+                                                                <li data-id="undefined" data-raw-value="Jaipur">Jaipur
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Jalandhar">
+                                                                    Jalandhar</li>
+                                                                <li data-id="undefined" data-raw-value="Jamshedpur">
+                                                                    Jamshedpur</li>
+                                                                <li data-id="undefined" data-raw-value="Kakinada">
+                                                                    Kakinada</li>
+                                                                <li data-id="undefined" data-raw-value="Kanpur">Kanpur
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Kolhapur">
+                                                                    Kolhapur</li>
+                                                                <li data-id="undefined" data-raw-value="Kolkata">Kolkata
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Lucknow">Lucknow
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Ludhiana">
+                                                                    Ludhiana</li>
+                                                                <li data-id="undefined" data-raw-value="Madurai">Madurai
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Mangalore">
+                                                                    Mangalore</li>
+                                                                <li data-id="undefined" data-raw-value="Mumbai">Mumbai
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Mysore">Mysore
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Nagpur">Nagpur
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Nasik">Nasik
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Nellore">Nellore
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Patiala">Patiala
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Patna">Patna
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Pondicherry">
+                                                                    Pondicherry</li>
+                                                                <li data-id="undefined" data-raw-value="Pune">Pune</li>
+                                                                <li data-id="undefined" data-raw-value="Raipur">Raipur
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Rajamundhry">
+                                                                    Rajamundhry</li>
+                                                                <li data-id="undefined" data-raw-value="Ranchi">Ranchi
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Rourkela">
+                                                                    Rourkela</li>
+                                                                <li data-id="undefined" data-raw-value="Shimla">Shimla
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Surat">Surat
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Tirupati">
+                                                                    Tirupati</li>
+                                                                <li data-id="undefined" data-raw-value="Trichy">Trichy
+                                                                </li>
+                                                                <li data-id="undefined" data-raw-value="Trivandrum">
+                                                                    Trivandrum</li>
+                                                                <li data-id="undefined" data-raw-value="Updaipur">
+                                                                    Updaipur</li>
+                                                                <li data-id="undefined" data-raw-value="Vijayawada">
+                                                                    Vijayawada</li>
+                                                                <li data-id="undefined" data-raw-value="Vizag">Vizag
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="button-wrap">
+                                        <input type="submit" class="button primary" id="add-row-submit" value="Submit"
+                                            onclick="setAnalyticsPost('Submit');">
+                                    </div>
+                                </form>
+                            </section>
+                        </section>
+
+                    </div>
+                    <div class="refer-success-page">
+
+
+
+                        <section class="refer">
+                            <header class="main-wrap">
+                                <h2>Refer your friends &amp; get upto <em class="WebRupee">Rs.</em>500 Cashback per
+                                    referral</h2>
+                            </header>
+
+                            <article class="notification confirmation">
+                                <p>Hi FVESTAAOT SIT2, Thank you for referring <span class="friendNames"></span>. We have
+                                    also sent you an email and SMS about your referral. We will contact your friend(s)
+                                    shortly.</p>
+                                <p>The Reward points equivalent to the cashback (upto <em class="WebRupee">Rs.</em> 500)
+                                    would be credited to your account within 45 days of card issuance to the referred
+                                    cardholder. For further details, please refer to <a
+                                        href="https://www.sbicard.com/en/tnc.page#terms#rewards" target="_blank">Reward
+                                        Terms and Conditions</a>.</p>
+                            </article>
+                            <div class="success-ok-btn">
+                                <a href="javascript:void(0);" class="button primary" id="btn-ok">Ok</a>
+                            </div>
+
+                        </section>
+
+
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- popup close -->
+        <!-- refer a friend end  -->
+
+        <div id="dynaform"></div>
+
+
+
+
+        <!--#include virtual="components/dashboard-header.shtml" -->
+
+
+
+
+
+
+
+        <div class="content clearfix">
+
+
+
+
+
+
+
+
+
+            <div class="sidebar">
+                <article class="user-info">
+                    <div class="content-wrap">
+                        <h3>
+                            <!-- span>Welcome</span-->
+                            <span>Welcome</span> FVESTAAOT SIT2
+                        </h3>
+
+                        <p>
+                        </p>
+                        <div>Last Login: 02 Sep 2020, 07.11 PM</div>
+                        <div>Email: <span id="email-address">SIXXXXXX@EMAIL.COM</span></div>
+                        <div>Mobile: <span id="mobile-number">XXXXXX2300</span></div>
+                        <p></p>
+                        <a href="javascript:void(0);" class="profile-link" onclick="submitForm('/creditcards/app/myprofile/contact-details-page', true);
+                                    setAnalyticsPost('My Profile')"><span
+                                class="icon profile my-profile-icon"></span>My Profile</a>
+                    </div>
+                </article>
+                <div class="block">
+                    <ul class="tab-menu">
+                        <li class="active">
+                            <a href="javascript:void(0);" onclick="submitForm('/creditcards/app/dashboard', true);
+                                        setAnalyticsPost('My Dashboard')">
+                                <span class="icon dashboard"></span>
+                                My Dashboard
+                            </a>
+                        </li>
+
+
+                    </ul>
+                    <ul class="side-menu">
+
+                        <input type="hidden" name="unreadMailCount" value="0">
+
+                        <li>
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                        setAnalyticsPost('My Accounts')">
+                                <span class="icon user"></span>
+                                My Accounts
+
+                                <span class="arrow"></span>
+                            </a>
+
+
+
+
+                            <ul class="child-node">
+
+
+                                <li data-val="Card Statements">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/myaccount/card-statements-page" onclick="submitForm('/creditcards/app/myaccount/card-statements-page', true);
+                                                setAnalyticsPost('Card Statements')">Card Statements</a>
+                                </li>
+
+
+
+                                <li data-val="Unbilled Transactions">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/myaccount/unbilled-txn-page" onclick="submitForm('/creditcards/app/myaccount/unbilled-txn-page', true);
+                                                setAnalyticsPost('Unbilled Transactions')">Unbilled Transactions</a>
+                                </li>
+
+
+
+                                <li data-val="Transaction History">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/myaccount/transaction-history-page" onclick="submitForm('/creditcards/app/myaccount/transaction-history-page', true);
+                                                setAnalyticsPost('Transaction History')">Transaction History</a>
+                                </li>
+
+
+
+                                <li data-val="Payment History">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/myaccount/payment-history-page" onclick="submitForm('/creditcards/app/myaccount/payment-history-page', true);
+                                                setAnalyticsPost('Payment History')">Payment History</a>
+                                </li>
+
+
+
+                                <li data-val="Add-on Card Details">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/myaccount/addon-card_detail-page/0" onclick="submitForm('/creditcards/app/myaccount/addon-card_detail-page/0', true);
+                                                setAnalyticsPost('Add-on Card Details')">Add-on Card Details</a>
+                                </li>
+
+
+
+                                <li data-val="Spend Analyzer">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/myaccount/spend-analyzer"
+                                        onclick="submitForm('/creditcards/app/myaccount/spend-analyzer', true);
+                                                setAnalyticsPost('Spend Analyzer')">Spend Analyzer</a>
+                                </li>
+
+
+
+                                <li data-val="Manage PIN">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/myaccount/manage-pin-page"
+                                        onclick="submitForm('/creditcards/app/myaccount/manage-pin-page', true);
+                                                setAnalyticsPost('Manage PIN')">Manage PIN</a>
+                                </li>
+
+
+
+                                <li data-val="Submit KYC Documents">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/requests/know-your-customer" onclick="submitForm('/creditcards/app/requests/know-your-customer', true);
+                                                setAnalyticsPost('Submit KYC Documents')">Submit KYC Documents</a>
+                                </li>
+
+
+                            </ul>
+
+                        </li>
+
+                        <li>
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                        setAnalyticsPost('Benefits')">
+                                <span class="icon thumb"></span>
+                                Benefits
+
+                                <span class="arrow"></span>
+                            </a>
+
+
+
+
+                            <ul class="child-node">
+
+
+                                <li data-val="Balance Transfer on EMI">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/benefits/balance-transfer-emi" onclick="submitForm('/creditcards/app/benefits/balance-transfer-emi', true);
+                                                setAnalyticsPost('Balance Transfer on EMI')">Balance Transfer on
+                                        EMI</a>
+                                </li>
+
+
+
+                                <li data-val="Balance Transfer">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/balance-transfer"
+                                        onclick="submitForm('/creditcards/app/benefits/balance-transfer', true);
+                                                setAnalyticsPost('Balance Transfer')">Balance Transfer</a>
+                                </li>
+
+
+
+                                <li data-val="Encash">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/encash" onclick="submitForm('/creditcards/app/benefits/encash', true);
+                                                setAnalyticsPost('Encash')">Encash</a>
+                                </li>
+
+
+
+                                <li data-val="Easy Money">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/easy-money-draft"
+                                        onclick="submitForm('/creditcards/app/benefits/easy-money-draft', true);
+                                                setAnalyticsPost('Easy Money')">Easy Money</a>
+                                </li>
+
+
+
+                                <li data-val="Flexipay">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/flexipay"
+                                        onclick="submitForm('/creditcards/app/benefits/flexipay', true);
+                                                setAnalyticsPost('Flexipay')">Flexipay</a>
+                                </li>
+
+
+
+                                <li data-val="Card Upgrade">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/flip-page"
+                                        onclick="submitForm('/creditcards/app/benefits/flip-page', true);
+                                                setAnalyticsPost('Card Upgrade')">Card Upgrade</a>
+                                </li>
+
+
+
+                                <li data-val="Credit Limit Increase">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/clip-page"
+                                        onclick="submitForm('/creditcards/app/benefits/clip-page', true);
+                                                setAnalyticsPost('Credit Limit Increase')">Credit Limit Increase</a>
+                                </li>
+
+
+
+                                <li data-val="Foreclosure">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/benefits/foreclosure"
+                                        onclick="submitForm('/creditcards/app/benefits/foreclosure', true);
+                                                setAnalyticsPost('Foreclosure')">Foreclosure</a>
+                                </li>
+
+
+
+                                <li data-val="Track Booked Offers">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/benefits/track-booked-offers" onclick="submitForm('/creditcards/app/benefits/track-booked-offers', true);
+                                                setAnalyticsPost('Track Booked Offers')">Track Booked Offers</a>
+                                </li>
+
+
+
+
+                            </ul>
+
+                        </li>
+
+                        <li>
+
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards/app/billdesk/utility-billpay"
+                                target="" onclick="submitForm('/creditcards/app/billdesk/utility-billpay', true);
+                                        setAnalyticsPost('Utility Bill Payment')">
+                                <span class="icon bill"></span>
+                                Utility Bill Payment
+                            </a>
+
+
+
+                        </li>
+
+
+                        <li><a href="#"><span class="icon card"></span> Apply for SBI Card</a> </li>
+
+
+                        <li>
+
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards/app/offers/summary" target="" onclick="submitForm('/creditcards/app/offers/summary', true);
+                                        setAnalyticsPost('Offers')">
+                                <span class="icon cards"></span>
+                                Offers
+                            </a>
+
+
+
+                        </li>
+
+
+
+                        <li>
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                        setAnalyticsPost('Rewards')">
+                                <span class="icon rewards"></span>
+                                Rewards
+
+                                <span class="arrow"></span>
+                            </a>
+
+
+
+
+                            <ul class="child-node">
+
+
+                                <li data-val="Reward Summary">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/rewards/rewards-summary"
+                                        onclick="submitForm('/creditcards/app/rewards/rewards-summary', true);
+                                                setAnalyticsPost('Reward Summary')">Reward Summary</a>
+                                </li>
+
+
+
+                                <li data-val="Redeem Rewards">
+                                    <a href="javascript:void(0);" data-href="/creditcards/app/rewards/catalog" onclick="submitForm('/creditcards/app/rewards/catalog', true);
+                                                setAnalyticsPost('Redeem Rewards')">Redeem Rewards</a>
+                                </li>
+
+
+
+                                <li data-val="Redemption History">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/rewards/redemption-history" onclick="submitForm('/creditcards/app/rewards/redemption-history', true);
+                                                setAnalyticsPost('Redemption History')">Redemption History</a>
+                                </li>
+
+
+                            </ul>
+
+                        </li>
+
+                        <li> <a href="javascript:void(0);"><span class="icon card-app"></span> Services<span
+                                    class="arrow"></span></a>
+
+                            <ul class="child-node">
+
+                                <li> <a href="javascript:void(0);">Report a Lost/Stolen Card</a></li>
+                                <li> <a href="javascript:void(0);">Re-issue/Replace Card</a></li>
+                                <li> <a href="javascript:void(0);">WhatsApp Connect</a></li>
+                                <li> <a href="javascript:void(0);">Request for a Duplicate Statement</a></li>
+                                <li> <a href="javascript:void(0);">Card Activation</a></li>
+                                <li> <a href="javascript:void(0);">Track Service Request</a></li>
+                                <li> <a href="javascript:void(0);">Opt for e-statement</a></li>
+                                <li> <a href="javascript:void(0);">Add-on Card</a></li>
+                                <li> <a href="javascript:void(0);">International Number Update</a></li>
+                                <li> <a href="javascript:void(0);">Credit balance refund</a></li>
+                                <li> <a href="javascript:void(0);">OTP for IVR/Moto</a></li>
+                                <li> <a href="javascript:void(0);">Dispute Transaction</a></li>
+                                <li> <a href="javascript:void(0);">Track Dispute</a></li>
+                                <li> <a href="javascript:void(0);">Manage Tokenized Payments</a></li>
+                                <li> <a href="javascript:void(0);">Manage Card Usage</a></li>
+
+
+
+                            </ul>
+
+                        </li>
+
+
+
+                        <li>
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                        setAnalyticsPost('Insurance ')">
+                                <span class="icon insuranceIcon"></span>
+                                Insurance
+
+                                <span class="arrow"></span>
+                            </a>
+
+
+
+
+                            <ul class="child-node">
+
+
+                                <li data-val="Card Protection">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/card-protection"
+                                        onclick="submitForm('/creditcards/app/insurance/products/category/card-protection', true);
+                                                setAnalyticsPost('Card Protection')">Card Protection</a>
+                                </li>
+
+
+
+                                <li data-val="Health Insurance">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/health-insurance"
+                                        onclick="submitForm('/creditcards/app/insurance/products/category/health-insurance', true);
+                                                setAnalyticsPost('Health Insurance')">Health Insurance</a>
+                                </li>
+
+
+
+                                <li data-val="Additional Health Cover">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/additional-health-cover"
+                                        onclick="submitForm('/creditcards/app/insurance/products/category/additional-health-cover', true);
+                                                setAnalyticsPost('Additional Health Cover')">Additional Health
+                                        Cover</a>
+                                </li>
+
+
+
+                                <li data-val="Personal Accident Insurance">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/personal-accident-insurance"
+                                        onclick="submitForm('/creditcards/app/insurance/products/category/personal-accident-insurance', true);
+                                                setAnalyticsPost('Personal Accident Insurance')">Personal Accident
+                                        Insurance</a>
+                                </li>
+
+
+
+                                <li data-val="Motor Insurance">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/motor-insurance"
+                                        onclick="submitForm('/creditcards/app/insurance/products/category/motor-insurance', true);
+                                                setAnalyticsPost('Motor Insurance')">Motor Insurance</a>
+                                </li>
+
+
+
+                                <li data-val="Life Insurance">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/life-insurance" onclick="submitForm('/creditcards/app/insurance/products/category/life-insurance', true);
+                                                setAnalyticsPost('Life Insurance')">Life Insurance</a>
+                                </li>
+
+
+
+                                <li data-val="Other Plans">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/insurance/products/category/other-plans" onclick="submitForm('/creditcards/app/insurance/products/category/other-plans', true);
+                                                setAnalyticsPost('Other Plans')">Other Plans</a>
+                                </li>
+
+
+                            </ul>
+
+                        </li>
+
+
+                        <li>
+
+
+                            <a href="javascript:void(0);" data-href="/creditcards" target="" onclick="submitForm('/creditcards', false);
+                                        setAnalyticsPost('MailBox')">
+                                <span class="icon webform"></span>
+                                MailBox
+
+                                <span class="arrow"></span>
+                                <sup class="unReadClass">&nbsp;0</sup></a>
+
+
+
+
+                            <ul class="child-node">
+
+
+                                <li data-val="Compose">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/webform/webform-interaction" onclick="submitForm('/creditcards/app/webform/webform-interaction', true);
+                                                setAnalyticsPost('Compose')">Compose</a>
+                                </li>
+
+
+
+                                <li data-val="My Interactions">
+                                    <a href="javascript:void(0);"
+                                        data-href="/creditcards/app/webform/webform-interaction-inbox" onclick="submitForm('/creditcards/app/webform/webform-interaction-inbox', true);
+                                                setAnalyticsPost('My Interactions')">My Interactions</a>
+                                </li>
+
+
+                            </ul>
+
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="main dashoboard-wrap">
+                <!-- Pay Now page (styles: css/dashboard.css, behaviour: js/dashboard.js) -->
+                <main class="loc pn" id="pnMain" aria-labelledby="pnTitle" data-pn>
+
+                    <svg class="loc-sprite" aria-hidden="true" focusable="false">
+                        <symbol id="loc-i-back" viewBox="0 0 10 16"><path d="M8.5 1.5 2 8l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+                        <symbol id="loc-i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></symbol>
+                    </svg>
+
+                    <div class="loc__head pn__head">
+                        <a class="loc__back" href="loan-on-card.html">
+                            <svg width="10" height="16" aria-hidden="true" focusable="false"><use href="#loc-i-back"/></svg>
+                            <span class="loc-sr-only">Back to Loan on Card</span>
+                        </a>
+                        <h1 class="loc__title" id="pnTitle">Pay Now</h1>
+                    </div>
+
+                    <form class="pn__form" action="#" method="post" novalidate data-pn-form>
+                        <div class="pn__stage">
+                            <!-- printer slot the receipt comes out of (decorative) -->
+                            <img class="pn__slot" src="img/dashboard/pay-now-top.png" alt="" width="557" height="88">
+
+                            <div class="pn__paper">
+                                <p class="loc-sr-only" id="pnHelp">Choose one amount to pay: a loan EMI or a credit card payment.</p>
+
+                                <!-- ======================= Loan payments ======================= -->
+                                <fieldset class="pn-sec" aria-describedby="pnHelp">
+                                    <legend class="pn-sec__title">Loan Payments</legend>
+
+                                    <div class="pn-acct" role="group" aria-labelledby="pn-l1-hd" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-l1-hd"><span class="pn-acct__label">Loan #1 (EMI 1/8)<span class="pn-acct__colon">:</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 3456</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="loan-1-emi" data-amount="9375" checked>
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">EMI Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;9,375</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pn-acct" role="group" aria-labelledby="pn-l2-hd" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-l2-hd"><span class="pn-acct__label">Loan #2 (EMI 2/8)<span class="pn-acct__colon">:</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 2450</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="loan-2-emi" data-amount="3456">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">EMI Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;3,456</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pn-acct pn-acct--alert" role="group" aria-labelledby="pn-l3-hd" aria-describedby="pn-l3-note" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-l3-hd"><span class="pn-acct__label">Loan #3 (EMI 3/12)<span class="pn-acct__colon">:</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 1120</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="loan-3-emi" data-amount="2123">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">EMI Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;2,123</span>
+                                                </label>
+                                                <p class="pn-acct__note" id="pn-l3-note"><svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#loc-i-info"/></svg> Auto Debit is active for Loan XXXX 5678. EMI will be debited on 5th of every month.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pn-acct" role="group" aria-labelledby="pn-l4-hd" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-l4-hd"><span class="pn-acct__label">Loan #4 (EMI 1/6)<span class="pn-acct__colon">:</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 2345</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="loan-4-emi" data-amount="8650">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">EMI Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;8,650</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pn-acct" role="group" aria-labelledby="pn-l5-hd" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-l5-hd"><span class="pn-acct__label">Loan #5 (EMI 5/10)<span class="pn-acct__colon">:</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 6786</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="loan-5-emi" data-amount="4200">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">EMI Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;4,200</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- ==================== Credit card payments ==================== -->
+                                <fieldset class="pn-sec pn-sec--card" aria-describedby="pnHelp">
+                                    <legend class="pn-sec__title">Credit Card Payments</legend>
+
+                                    <div class="pn-acct" role="group" aria-labelledby="pn-cc-hd" data-pn-acct>
+                                        <span class="pn-pick" aria-hidden="true" data-pn-pick><span class="pn-pick__text">Select</span><span class="pn-pick__dot"></span></span>
+                                        <div class="pn-acct__card">
+                                            <p class="pn-acct__hd" id="pn-cc-hd"><span class="pn-acct__label"><span class="pn-acct__label--desk">Card Number:</span><span class="pn-acct__label--mob">Credit Card Payment</span></span> <strong class="pn-acct__num">XXXX XXXX XXXX 1120</strong></p>
+                                            <div class="pn-acct__opts">
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="card-total-due" data-amount="12123">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">Total Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;12,123</span>
+                                                </label>
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="card-total-outstanding" data-amount="34123">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">Total Outstanding</span>
+                                                    <span class="pn-opt__amt">&#8377;34,123</span>
+                                                </label>
+                                                <label class="pn-opt">
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="card-min-due" data-amount="1221">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <span class="pn-opt__label">Minimum Amount Due</span>
+                                                    <span class="pn-opt__amt">&#8377;1,221</span>
+                                                </label>
+                                                <!-- custom amount: a text field can't sit inside a radio's <label>,
+                                                     so the label and the field are siblings; JS makes the whole row clickable -->
+                                                <div class="pn-opt pn-opt--custom" data-pn-custom>
+                                                    <input class="pn-opt__input" type="radio" name="payOption" value="card-custom" id="pnCustomRadio" data-max="34123">
+                                                    <span class="pn-opt__radio" aria-hidden="true"></span>
+                                                    <label class="pn-opt__label" for="pnCustomRadio">Enter Custom Amount</label>
+                                                    <span class="pn-opt__field">
+                                                        <span class="pn-opt__cur" aria-hidden="true">&#8377;</span>
+                                                        <input class="pn-opt__text" type="text" inputmode="decimal" autocomplete="off" id="pnCustomAmt" name="customAmount" placeholder="Amount" aria-label="Custom amount in rupees, up to 34,123" aria-describedby="pnCustomErr" disabled data-pn-amount>
+                                                    </span>
+                                                </div>
+                                                <p class="pn-error" id="pnCustomErr" aria-live="polite"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <!-- action bar -->
+                        <div class="pn-bar">
+                            <div class="pn-bar__actions">
+                                <button type="submit" class="pn-btn pn-btn--primary">Proceed to Pay</button>
+                                <a class="pn-btn pn-btn--secondary" href="loan-on-card.html">Cancel</a>
+                            </div>
+                            <p class="pn-bar__note">Payment will be processed via registered bank account.</p>
+                            <p class="loc-sr-only" role="status" data-pn-status></p>
+                        </div>
+                    </form>
+                </main>
+            </div>
+        </div>
+
+        <footer class="login-footer">
+            <!--  <p>&copy; 2015 SBI Card  | <a onClick="setAnalyticsPost('Most Important Terms &amp; Conditions');" -->
+            <p>© <span id="year">2020</span> | <a onclick="setAnalyticsPost('Most Important Terms &amp; Conditions');"
+                    href="/en/most-important-terms-and-conditions.page" target="_blank">Most Important Terms &amp;
+                    Conditions</a> |
+                <a onclick="setAnalyticsPost('Privacy Policy');" href="/en/privacy-policy.page" target="_blank">Privacy
+                    Policy</a> |
+                <a onclick="setAnalyticsPost('Disclaimer');" href="/en/disclaimer.page" target="_blank">Disclaimer</a> |
+                <a onclick="setAnalyticsPost('');" href="/en/tnc.page" target="_blank">Terms &amp; Conditions</a> |
+                <a onclick="setAnalyticsPost('Offer Terms &amp; Conditions');" href="/en/offer-terms-conditions.page"
+                    target="_blank">Offer Terms &amp; Conditions</a>
+                <span class="foot_btmtxt">Site best viewed in browsers I.E 11+, Mozilla 3.5+, Chrome 3.0+, Safari 5.0+
+                    on all desktops, laptops, and Android &amp; iOS mobile/tablet devices. </span>
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/dashboard.js" defer></script>
+</body>
+
+</html>

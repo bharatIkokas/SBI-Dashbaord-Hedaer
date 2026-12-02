@@ -1,0 +1,27 @@
+<svg id="Group_1036" data-name="Group 1036" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.32" height="19.536" viewBox="0 0 15.32 19.536">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_752" data-name="Rectangle 752" width="15.32" height="19.536" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_1035" data-name="Group 1035" clip-path="url(#clip-path)">
+    <path id="Path_1058" data-name="Path 1058" d="M364.485,1.379a.2.2,0,0,1-.2-.2V.2a.2.2,0,0,1,.4,0v.982a.2.2,0,0,1-.2.2" transform="translate(-356.825 0)" fill="#ffcb00"/>
+    <path id="Path_1059" data-name="Path 1059" d="M588.18,107.789a.2.2,0,0,1-.141-.339l.694-.694a.2.2,0,0,1,.281.281l-.694.694a.2.2,0,0,1-.14.058" transform="translate(-575.938 -104.511)" fill="#ffcb00"/>
+    <path id="Path_1060" data-name="Path 1060" d="M106.9,589.072a.2.2,0,0,1-.141-.339l.694-.694a.2.2,0,1,1,.281.281l-.694.694a.2.2,0,0,1-.141.058" transform="translate(-104.511 -575.937)" fill="#ffcb00"/>
+    <path id="Path_1061" data-name="Path 1061" d="M681.82,364.684h-.982a.2.2,0,0,1,0-.4h.982a.2.2,0,0,1,0,.4" transform="translate(-666.698 -356.825)" fill="#ffcb00"/>
+    <path id="Path_1062" data-name="Path 1062" d="M1.181,364.684H.2a.2.2,0,0,1,0-.4h.982a.2.2,0,0,1,0,.4" transform="translate(0 -356.825)" fill="#ffcb00"/>
+    <path id="Path_1063" data-name="Path 1063" d="M588.873,589.072a.2.2,0,0,1-.141-.058l-.694-.694a.2.2,0,0,1,.281-.281l.694.694a.2.2,0,0,1-.141.339" transform="translate(-575.937 -575.937)" fill="#ffcb00"/>
+    <path id="Path_1064" data-name="Path 1064" d="M107.589,107.789a.2.2,0,0,1-.141-.058l-.694-.694a.2.2,0,1,1,.281-.281l.694.694a.2.2,0,0,1-.141.339" transform="translate(-104.511 -104.511)" fill="#ffcb00"/>
+    <path id="Path_1065" data-name="Path 1065" d="M486.655,29.567a.2.2,0,0,1-.183-.276l.379-.906a.2.2,0,1,1,.367.154l-.379.906a.2.2,0,0,1-.183.122" transform="translate(-476.492 -27.685)" fill="#ffcb00"/>
+    <path id="Path_1066" data-name="Path 1066" d="M657.213,226.927a.2.2,0,0,1-.075-.383l.908-.372a.2.2,0,1,1,.151.368l-.908.372a.2.2,0,0,1-.075.015" transform="translate(-643.558 -221.525)" fill="#ffcb00"/>
+    <path id="Path_1067" data-name="Path 1067" d="M27.4,485a.2.2,0,0,1-.075-.383l.908-.372a.2.2,0,1,1,.151.368l-.908.372A.2.2,0,0,1,27.4,485" transform="translate(-26.64 -474.313)" fill="#ffcb00"/>
+    <path id="Path_1068" data-name="Path 1068" d="M657.2,487.235a.2.2,0,0,1-.077-.015l-.906-.379a.2.2,0,0,1,.153-.367l.906.379a.2.2,0,0,1-.077.382" transform="translate(-642.655 -476.495)" fill="#ffcb00"/>
+    <path id="Path_1069" data-name="Path 1069" d="M29.364,224.376a.2.2,0,0,1-.077-.015l-.906-.379a.2.2,0,1,1,.154-.367l.906.379a.2.2,0,0,1-.077.382" transform="translate(-27.68 -219.02)" fill="#ffcb00"/>
+    <path id="Path_1070" data-name="Path 1070" d="M226.729,28.5a.2.2,0,0,1-.184-.123l-.372-.908a.2.2,0,1,1,.368-.151l.372.908a.2.2,0,0,1-.184.274" transform="translate(-221.526 -26.642)" fill="#ffcb00"/>
+    <path id="Path_1071" data-name="Path 1071" d="M282.017,803h-3.358a.343.343,0,1,1,0-.686h3.358a.343.343,0,1,1,0,.686" transform="translate(-272.616 -785.882)" fill="#002a47"/>
+    <path id="Path_1072" data-name="Path 1072" d="M282.017,855.613h-3.358a.343.343,0,1,1,0-.686h3.358a.343.343,0,1,1,0,.686" transform="translate(-272.616 -837.417)" fill="#002a47"/>
+    <path id="Path_1073" data-name="Path 1073" d="M330.894,908.244a.133.133,0,0,0-.131.157.952.952,0,0,0,1.872,0,.133.133,0,0,0-.131-.157Z" transform="translate(-323.986 -889.642)" fill="#002a47"/>
+    <path id="Path_1074" data-name="Path 1074" d="M133.693,133.39H131a.9.9,0,0,1-.9-.831,6.985,6.985,0,0,0-1.391-3.5,7.023,7.023,0,0,1-1.457-4.122,5.067,5.067,0,0,1,4.271-5.025,5.193,5.193,0,0,1,1.763.021,5.09,5.09,0,0,1,4.149,5,7.022,7.022,0,0,1-1.457,4.122,6.984,6.984,0,0,0-1.391,3.5.9.9,0,0,1-.9.831" transform="translate(-124.647 -117.39)" fill="#ffcb00"/>
+    <path id="Path_1075" data-name="Path 1075" d="M196.606,270.739a.331.331,0,0,1-.268-.136,4.652,4.652,0,0,1-.425-5,.331.331,0,0,1,.572.335,4,4,0,0,0,.389,4.273.331.331,0,0,1-.268.526" transform="translate(-191.375 -260.004)" fill="#fff"/>
+  </g>
+</svg>

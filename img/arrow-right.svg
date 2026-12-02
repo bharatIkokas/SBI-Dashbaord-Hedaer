@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25">
+  <g id="Group_121" data-name="Group 121" transform="translate(-1035 -1089)">
+    <path id="Path_15" data-name="Path 15" d="M4.866,5.075,0,.209.209,0,4.866,4.657,9.523,0l.209.209Z" transform="matrix(-0.035, -0.999, 0.999, -0.035, 1045.886, 1106.325)" fill="none" stroke="#0095d9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <g id="Ellipse_30" data-name="Ellipse 30" transform="translate(1035 1089)" fill="none" stroke="#0095d9" stroke-width="1">
+      <circle cx="12.5" cy="12.5" r="12.5" stroke="none"/>
+      <circle cx="12.5" cy="12.5" r="12" fill="none"/>
+    </g>
+  </g>
+</svg>
