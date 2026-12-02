@@ -31,7 +31,8 @@
     <link rel="stylesheet" href="css/owl.theme.default.min.css">
     <link rel="stylesheet" type="text/css" href="css/sbi-min.css">
     <link rel="stylesheet" type="text/css" href="css/main.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+    <!-- Open Sans Condensed (75% width) for the dashboard section; normal-width Open Sans is loaded above -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75,600;75,700&amp;display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="css/dashboard.css">
 
@@ -1708,8 +1709,7 @@
             </div>
             <div class="main dashoboard-wrap">
                 <section class="multicard-process eeo-wrap">
-                    <section class="main-wrap my-profile active border-top">
-                        
+                    <section class="main-wrap my-profile active border-top p-0">
                         <!-- Credit Card Dashboard (styles: css/dashboard.css, behaviour: js/dashboard.js) -->
                         <section class="cc-dash" aria-labelledby="ccDashTitle" data-cc-dash>
                             <h2 id="ccDashTitle" class="cc-sr-only">Credit card payment summary</h2>
@@ -1808,6 +1808,10 @@
                             <!-- Desktop offer ribbon (text follows the active card) -->
                             <div class="cc-offer cc-offer--desk" data-cc-desk-offer></div>
                         </section>
+                    </section>
+                    <section class="main-wrap my-profile active border-top">
+                        
+                        
                         <div class="nuduge-wrap d-flex align-items-center desktop-only">
                             <div class="nuduge-close">
                                 <img src="img/nudge-close-icon.svg" alt="">

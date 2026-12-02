@@ -43,8 +43,12 @@
                 logo: DEFAULT_LOGO,
                 last4: '8263',
                 pattern: DEFAULT_PATTERN,
-                gradient: ['#93514f', '#7a3a3d'],
-                gradientAngle: 160,
+                // Figma: desktop 137deg 3-stop gradient, mobile solid #93545a
+                gradient: ['#7e4349 0%', '#905157 52%', '#a66369 100%'],
+                gradientAngle: 137,
+                mobileColor: '#93545a',
+                // a11y: the light end (#a66369) leaves #b5efff at 3.6:1
+                linkColor: '#ffffff',
                 limitUtilized: 5550,
                 cardLimit: 300000,
                 modifyLimitUrl: 'card-spends-and-transactions/index.html',
@@ -62,7 +66,7 @@
                     text: 'Loan on Your Credit Card.',
                     sub: 'Explore exclusive credit card loan offers.',
                     cta: 'Avail Now',
-                    url: '#'
+                    url: 'loan-on-card.html'
                 }
             },
             {
@@ -90,7 +94,7 @@
                     text: 'Manage Your Credit Card Loans',
                     sub: '',
                     cta: 'Manage',
-                    url: '#'
+                    url: 'loan-on-card.html'
                 }
             },
             {
@@ -118,7 +122,7 @@
                     text: 'Loan on Your Credit Card.',
                     sub: 'Explore exclusive credit card loan offers.',
                     cta: 'Avail Now',
-                    url: '#'
+                    url: 'loan-on-card.html'
                 }
             }
         ]
@@ -206,12 +210,40 @@
         return p && p.m ? p.d + '-' + p.m + '-' + p.y : String(iso || '');
     }
 
+    // A gradient stop is "#hex" or "#hex 52%" (admin-panel friendly, validated).
+    var STOP_RE = /^#[0-9a-f]{3,8}(\s+\d{1,3}(\.\d+)?%)?$/i;
+    var HEX_RE = /^#[0-9a-f]{3,8}$/i;
+
+    function gradientStops(card) {
+        return (Array.isArray(card.gradient) ? card.gradient : [])
+            .map(function (s) { return String(s).trim(); })
+            .filter(function (s) { return STOP_RE.test(s); });
+    }
+
+    function stopColors(card) {
+        return gradientStops(card).map(function (s) { return s.split(/\s+/)[0]; });
+    }
+
+    /**
+     * Card background from data: any number of stops + angle (desktop), and an
+     * optional flat `mobileColor` (the mobile design uses a solid colour).
+     */
     function applyGradient(node, card) {
-        var g = Array.isArray(card.gradient) ? card.gradient : [];
-        if (g[0]) { node.style.setProperty('--cc-g1', g[0]); }
-        if (g[1] || g[0]) { node.style.setProperty('--cc-g2', g[1] || g[0]); }
-        if (toNumber(card.gradientAngle) !== null) {
-            node.style.setProperty('--cc-angle', toNumber(card.gradientAngle) + 'deg');
+        var stops = gradientStops(card);
+        var colors = stopColors(card);
+        if (colors.length) {
+            node.style.setProperty('--cc-g1', colors[0]);
+            node.style.setProperty('--cc-g2', colors[colors.length - 1]);
+            var angle = toNumber(card.gradientAngle);
+            node.style.setProperty('--cc-card-bg', 'linear-gradient(' + (angle !== null ? angle : 160) + 'deg, ' +
+                (stops.length > 1 ? stops.join(', ') : stops[0] + ', ' + stops[0]) + ')');
+        }
+        if (card.mobileColor && HEX_RE.test(String(card.mobileColor))) {
+            node.style.setProperty('--cc-card-solid', String(card.mobileColor));
+        }
+        // optional per-card link colour, for card colours the default fails on
+        if (card.linkColor && HEX_RE.test(String(card.linkColor))) {
+            node.style.setProperty('--cc-link', String(card.linkColor));
         }
     }
 
@@ -836,9 +868,9 @@
             li.setAttribute('aria-selected', 'false');
             var sw = el('span', 'cc-select__swatch');
             sw.setAttribute('aria-hidden', 'true');
-            var g = Array.isArray(card.gradient) ? card.gradient : [];
+            var g = stopColors(card);
             if (g[0]) { sw.style.setProperty('--cc-g1', g[0]); }
-            if (g[1] || g[0]) { sw.style.setProperty('--cc-g2', g[1] || g[0]); }
+            if (g.length) { sw.style.setProperty('--cc-g2', g[g.length - 1]); }
             li.appendChild(sw);
             var label = el('span', '', card.name + ' ');
             label.appendChild(el('span', 'cc-select__num', '•• ' + card.last4));
@@ -1624,6 +1656,49 @@
 
     preselectFromUrl();
     sync();
+
+    /* Mobile: keep the Proceed / Cancel bar fixed to the bottom of the screen
+       until the page scrolls to its own place above the footer. A spacer holds
+       that place, so the page doesn't jump when the bar is pinned. */
+    (function pinBar() {
+        var bar = root.querySelector('.pn-bar');
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        if (!bar || !mq || !('IntersectionObserver' in window)) { return; }
+
+        var spacer = document.createElement('div');
+        spacer.className = 'pn-bar-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        bar.parentNode.insertBefore(spacer, bar);
+
+        var below = false;
+
+        function update() {
+            var pin = mq.matches && below;
+            spacer.style.height = pin ? bar.offsetHeight + 'px' : '';
+            bar.classList.toggle('is-fixed', pin);
+        }
+
+        // The bar's place counts as "reached" only once the whole bar fits above
+        // the bottom edge, so the pinned bar and its own place line up exactly.
+        var io = null;
+        function observe() {
+            if (io) { io.disconnect(); }
+            var h = bar.offsetHeight || 0;
+            io = new IntersectionObserver(function (entries) {
+                var e = entries[entries.length - 1];
+                below = !e.isIntersecting && e.boundingClientRect.top > 0;
+                update();
+            }, { rootMargin: '0px 0px -' + h + 'px 0px' });
+            io.observe(spacer);
+        }
+
+        function refresh() { update(); observe(); }
+
+        observe();
+        if (mq.addEventListener) { mq.addEventListener('change', refresh); }
+        else if (mq.addListener) { mq.addListener(refresh); }
+        window.addEventListener('resize', refresh);
+    })();
 
     window.payNow = {
         /** Currently selected option value and amount (null if invalid / none). */
