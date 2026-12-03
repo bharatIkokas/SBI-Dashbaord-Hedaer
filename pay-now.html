@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="css/main.css">
         <!-- Geist (statement links, badges, notes) + Open Sans Condensed (Pay Now "Select") -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&amp;family=Open+Sans:wdth,wght@75,700&amp;display=swap">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261203-13">
 
     <script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
 
@@ -1837,7 +1837,8 @@
                                                     <span class="pn-opt__label">Minimum Amount Due</span>
                                                     <span class="pn-opt__amt">&#8377;1,221</span>
                                                 </label>
-                                                <!-- custom amount: a text field can't sit inside a radio's <label>,
+                                                <!-- custom amount: once chosen, the tile becomes the amount field (its label text is the placeholder).
+                                                     A text field can't sit inside a radio's <label>,
                                                      so the label and the field are siblings; JS makes the whole row clickable -->
                                                 <div class="pn-opt pn-opt--custom" data-pn-custom>
                                                     <input class="pn-opt__input" type="radio" name="payOption" value="card-custom" id="pnCustomRadio" data-max="34123">
@@ -1845,8 +1846,10 @@
                                                     <label class="pn-opt__label" for="pnCustomRadio">Enter Custom Amount</label>
                                                     <span class="pn-opt__amt pn-opt__max" aria-hidden="true">&#8377;34,123</span>
                                                     <span class="pn-opt__field">
+                                                        <!-- small label shown above the amount once the user types (the placeholder is gone then) -->
+                                                        <span class="pn-opt__float" aria-hidden="true">Custom Amount (max &#8377;34,123)</span>
                                                         <span class="pn-opt__cur" aria-hidden="true">&#8377;</span>
-                                                        <input class="pn-opt__text" type="text" inputmode="decimal" autocomplete="off" id="pnCustomAmt" name="customAmount" placeholder="Amount" aria-label="Custom amount in rupees, up to 34,123" aria-describedby="pnCustomErr" disabled data-pn-amount>
+                                                        <input class="pn-opt__text" type="text" inputmode="decimal" autocomplete="off" id="pnCustomAmt" name="customAmount" placeholder="Enter Custom Amount" aria-label="Enter Custom Amount, in rupees, up to &#8377;34,123" aria-describedby="pnCustomErr" disabled data-pn-amount>
                                                     </span>
                                                 </div>
                                                 <p class="pn-error" id="pnCustomErr" aria-live="polite"></p>
@@ -1889,7 +1892,7 @@
 
     </div>
 
-    <script src="js/dashboard.js" defer></script>
+    <script src="js/dashboard.js?v=20261203-13" defer></script>
 </body>
 
 </html>

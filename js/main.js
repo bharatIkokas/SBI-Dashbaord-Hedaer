@@ -6,7 +6,7 @@ $('.eeo-carousel-wrap').owlCarousel({
     autoplay: false,
     smartSpeed: 1500,
     dotsEach: true,
-    navText: ["<img src='../img/arrow-left.svg'>","<img src='../img/arrow-right.svg'>"],
+    navText: ["<img src='img/arrow-left.svg'>","<img src='img/arrow-right.svg'>"],
     responsive:{
         0:{
             items:1,

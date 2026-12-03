@@ -13,7 +13,7 @@
     --cc-font: "Open Sans", Arial, sans-serif;
     --cc-navy: #1d3878;
     --cc-ink: #000;
-    --cc-link: #b5efff;        /* a11y: Figma #3bcfff is 3.3:1 on the card */
+    --cc-link: #fff;           /* a11y: the one colour that passes 4.5:1 on every dark card (Figma #3bcfff: 2.5-3.3:1) */
     --cc-radius: 6px;
     --cc-focus: #ffd75e;
     --cc-focus-dark: #1d3878;
@@ -182,6 +182,11 @@
     text-overflow: ellipsis;
 }
 
+/* the current card is only written out in the mobile bar */
+.cc-select__card {
+    display: none;
+}
+
 .cc-select__icon {
     display: flex;
     flex: 0 0 29px;
@@ -310,8 +315,9 @@
     font-weight: 600;
 }
 
-/* the site styles bare <p>; inherit the limit block's weight instead */
+/* the site styles bare <p> / <div>; inherit the limit block's weight instead */
 .cc-limit__text,
+.cc-limit__meter,
 .cc-limit__total {
     font-weight: inherit;
 }
@@ -480,11 +486,25 @@
     font-weight: 600;
     line-height: 1.4;
     text-decoration: underline;
+    /* an underline left on currentColor doesn't paint here (site CSS);
+       give it its colour explicitly and draw it solid */
+    text-decoration-color: var(--cc-link);
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3px;
 }
 
 .cc-card__link:hover,
 .cc-card__link:focus {
     color: #fff;
+    text-decoration-color: #fff;
+}
+
+/* The site's main.css strips link underlines on hover / focus / active with
+   !important; keep the design's underline on these links in every state. */
+.cc-dash .cc-card__link:is(:hover, :focus, :active),
+.cc-dash .cc-sum__stmt:is(:hover, :focus, :active) {
+    text-decoration: underline !important;
 }
 
 /* Payment summary (Figma: title Bold 16 #001d72; labels SemiBold 13 #000;
@@ -506,12 +526,16 @@
     font-weight: 600;
     line-height: 17px;
     text-decoration: underline;
+    text-decoration-color: #000;
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: none;
     text-underline-offset: 2px;
 }
 
 .cc-sum__stmt:hover,
 .cc-sum__stmt:focus {
     color: var(--cc-navy);
+    text-decoration-color: var(--cc-navy);
 }
 
 .cc-sum__stmt svg {
@@ -661,6 +685,32 @@
     bottom: 0;
     width: 164px;
     max-width: none;
+    top: 0;
+}
+
+/* Light card (class "cc-card--light" on the card's block in index.html).
+   Figma: number and limit #000; "Modify Spend Limit" #0077af underlined,
+   darkened to #00456a for AA (4.6:1 on the gold, vs 2.2:1) */
+.cc-card--light {
+    --cc-link: #00456a;
+    color: #000;
+}
+
+.cc-card--light .cc-card__num,
+.cc-card--light .cc-card__limit {
+    color: #000;
+    text-shadow: none;
+}
+
+.cc-card--light .cc-card__link:hover,
+.cc-card--light .cc-card__link:focus {
+    color: #000;
+    text-decoration-color: #000;
+}
+
+/* the yellow focus ring is lost on gold: use black */
+.cc-dash .cc-card--light a:focus-visible {
+    outline-color: #000;
 }
 
 .cc-desk .cc-card__logo {
@@ -970,20 +1020,77 @@
         transform: none;
     }
 
-    .cc-select__trigger {
+    /* Figma 1357:755: full-width 44px bar, #f3e1e4 -> #fff (57%) -> #def0ff,
+       1px #b3cee6, shadow 0 13 19 @9%; "Select Card:" Bold 12 + card
+       SemiBold 12 #000 at 15px; 36px arrow cell with a 14px #0063cf triangle */
+    .cc-dash .cc-select {
+        padding: 0;
+        background: none;
+        box-shadow: 0 13px 19px rgba(0, 0, 0, 0.09);
+    }
+
+    .cc-dash .cc-select__trigger,
+    .cc-dash .cc-select__trigger:hover,
+    .cc-dash .cc-select__trigger:focus,
+    .cc-dash .cc-select__trigger:active {
         height: 44px;
-        font-size: 14px;
+        border: 1px solid #b3cee6;
+        border-width: 1px 0; /* full-bleed bar: no side borders */
+        border-radius: 0;
+        background: linear-gradient(90deg, #f3e1e4 0%, #fff 57%, #def0ff 100%);
+        color: #000;
+        font-size: 12px;
+        line-height: 15px;
+    }
+
+    .cc-select__value {
+        padding: 0 10px 0 14px;
+        font-stretch: 100%; /* Figma mobile: Open Sans, normal width */
+    }
+
+    .cc-select__label {
+        font-weight: 700;
+    }
+
+    .cc-select__label::after {
+        content: ":";
+    }
+
+    .cc-select__card {
+        display: inline;
+        margin-left: 4px;
+        font-weight: 600;
     }
 
     .cc-select__icon {
-        flex-basis: 44px;
+        flex-basis: 36px;
+        border-left-color: #b3cee6;
+    }
+
+    .cc-select__icon svg {
+        display: none;
+    }
+
+    .cc-select__icon::before {
+        content: "";
+        width: 14px;
+        height: 12px;
+        background: #0063cf;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transition: transform 0.2s ease;
+    }
+
+    .cc-select__trigger[aria-expanded="true"] .cc-select__icon::before {
+        transform: rotate(180deg);
     }
 
     .cc-select__list {
+        top: 100%; /* sits flush under the bar: no gap */
         right: 0;
         width: auto;
         max-width: none;
         max-height: min(320px, 60vh);
+        border-radius: 0;
     }
 
     /* Figma mobile: Open Sans Regular 11 (amounts Bold), normal width;
@@ -1179,6 +1286,13 @@
         text-decoration: none;
     }
 
+    /* Figma 1181:2368 (Elite card): a one-line ribbon with no sub text is
+       309x49, text Condensed Bold 14 / 17 */
+    .cc-mpane .cc-offer:not(:has(.cc-offer__sub)) {
+        min-height: 49px;
+        line-height: 17px;
+    }
+
     .cc-mpane .cc-offer:hover,
     .cc-mpane .cc-offer:focus {
         color: #fff;
@@ -1271,6 +1385,7 @@
 @media (prefers-reduced-motion: reduce) {
     .cc-limit__fill,
     .cc-select__icon svg,
+    .cc-select__icon::before,
     .cc-btn,
     .cc-nav,
     .cc-dash.cc-no-gsap .cc-select {
@@ -1288,6 +1403,11 @@
     .cc-select__trigger,
     .cc-btn {
         border: 1px solid ButtonText;
+    }
+
+    .cc-select__icon::before {
+        forced-color-adjust: none;
+        background: ButtonText;
     }
 }
 
@@ -1598,13 +1718,21 @@
     font-size: 11px;
     font-weight: 500;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: #fff;
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3px;
     white-space: nowrap;
 }
 
 .loan__stmt:hover,
 .loan__stmt:focus {
     color: #fff;
+}
+
+/* keep the underline when hovered / focused (site main.css removes it) */
+.loc .loan__stmt:is(:hover, :focus, :active) {
+    text-decoration: underline !important;
 }
 
 /* status pill (Figma: 60x24, r40, #dff2e3, SemiBold 10 #007c0f, 7px dot) */
@@ -1779,6 +1907,7 @@
     align-items: center;
     gap: 3px;
     min-height: 21px;
+    margin-block: -1.5px; /* Figma: the tag doesn't make the 18px label row taller */
     padding: 0 5px;
     border: 1px solid #dfdc78;
     border-radius: 5px;
@@ -1803,7 +1932,7 @@
 .loan__progress {
     display: grid;
     grid-template-columns: 1fr auto;
-    row-gap: 13px;
+    row-gap: 8px; /* Figma: bar 8px under "x of y EMIs Paid" */
     column-gap: 12px;
     margin-top: 10px;
     font-size: 12px;
@@ -1814,6 +1943,7 @@
 .loan__paid,
 .loan__outstanding {
     color: var(--loc-ink);
+    font-weight: 600; /* Figma: SemiBold 12 */
 }
 
 .loan__outstanding {
@@ -2096,6 +2226,7 @@
 
 .loan--closed .loan__stmt {
     color: #092f77;
+    text-decoration-color: #092f77;
     font-size: 12px;
     font-weight: 600;
 }
@@ -2459,10 +2590,10 @@
         margin-top: 16px;
     }
 
-    /* Figma mobile: Last Payment 18px under the bar, buttons 9px under it */
+    /* Figma mobile: Last Payment 22px under the bar, buttons 9px under it */
     .loan__pay {
         gap: 9px;
-        padding-top: 18px;
+        padding-top: 22px;
     }
 
     /* Figma mobile: single line, SemiBold 11 #222 */
@@ -2543,10 +2674,24 @@
     }
 }
 
+/* Very small phones (< 360px): 28px keeps the due chip clear of the arrow */
+@media (max-width: 359px) {
+    .loc .loan__emi-amt:not(.loan--closed .loan__emi-amt) {
+        font-size: 28px;
+    }
+
+    /* with a status flag there's no room for amount + chip + arrow on one
+       row, so the due chip drops under the amount */
+    .loc .loan__emi-head:has(.loan__flag) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "label" "amt" "due";
+    }
+}
+
 /* Small phones: keep the due chip beside the amount, clear of the arrow */
 @media (max-width: 400px) {
     .loan__emi-amt {
-        font-size: 28px;
+        font-size: 30px; /* Figma mobile: Bold 30 */
     }
 
     .loan__due {
@@ -2677,7 +2822,7 @@
 
 /* Figma: SemiBold 11 / 19 #666, one line */
 .ld-emi__last {
-    margin-top: 12px;
+    margin-top: 15px;
     color: var(--loc-muted);
     font-size: 11px;
     font-weight: 600;
@@ -2950,6 +3095,10 @@
     .ld-emi {
         margin-top: 15px;
         padding: 14px 17px 17px 14px;
+    }
+
+    .ld-emi .loan__progress {
+        margin-top: 15px;
     }
 
     .ld-emi__last {
@@ -3252,7 +3401,7 @@
     margin: 0; /* the site styles bare <label>: reset weight/margin */
     padding: 0 12px;
     color: #222;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 18px;
     cursor: pointer;
@@ -3262,7 +3411,7 @@
     align-self: center;
     padding-right: 17px;
     color: #222;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -3295,57 +3444,130 @@
     outline-offset: 2px;
 }
 
-/* custom amount */
 /* Custom amount (Figma: a plain row like the others, showing the most you
-   can pay); the amount field takes its place once the row is chosen */
-.pn-opt--custom:not(:has(.pn-opt__input:checked)) .pn-opt__field,
-.pn-opt--custom:has(.pn-opt__input:checked) .pn-opt__max {
+   can pay). Once chosen, the tile itself becomes the amount field: the
+   label's text turns into the field's placeholder and the maximum stays on
+   the right until the user starts typing. */
+.pn-opt--custom:not(:has(.pn-opt__input:checked)) .pn-opt__field {
+    display: none;
+}
+
+/* label text is replaced by the placeholder, but stays for screen readers */
+.pn-opt--custom:has(.pn-opt__input:checked) .pn-opt__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.pn-opt--custom .pn-opt__max {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pn-opt--custom:has(.pn-opt__text:not(:placeholder-shown)) .pn-opt__max {
     display: none;
 }
 
 .pn-opt__field {
-    display: flex;
+    grid-column: 2 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 4px;
-    padding-right: 12px;
-    color: #222;
-    font-weight: 800;
+    align-content: center;
+    min-width: 0;
+    padding: 0 12px;
+    color: inherit;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.pn-opt__text {
-    width: 96px;
-    height: 30px;
-    padding: 0 8px;
-    border: 1px solid #98b6d7;
-    border-radius: 5px;
-    background: #fff;
-    color: #222;
+/* WCAG 3.3.2: once the placeholder is gone, a small label stays visible
+   above the amount (a11y: #444 on white is 9.7:1) */
+.pn-opt__float {
+    grid-column: 1 / -1;
+    padding-top: 4px;
+    color: #444;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+}
+
+.pn-opt__field:has(.pn-opt__text:placeholder-shown) .pn-opt__float {
+    display: none;
+}
+
+.pn-opt__field:has(.pn-opt__text:not(:placeholder-shown)) .pn-opt__text {
+    min-height: 0;
+    height: 22px;
+    padding-bottom: 3px;
+}
+
+/* the ₹ sign shows only once there is an amount */
+.pn-opt__field:has(.pn-opt__text:placeholder-shown) .pn-opt__cur {
+    display: none;
+}
+
+.pn-opt__cur {
+    padding-right: 2px;
+}
+
+.loc .pn-opt__text {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
     font: inherit;
-    font-size: 13px;
-    text-align: right;
+    /* main.css forces every input to 13px/600 with !important; the tile's
+       text must match the other rows' 15px labels */
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 18px;
+    text-align: left;
 }
 
-.pn-opt__text:disabled {
-    background: #f1f3f8;
-    color: #555;
-    cursor: pointer;
+/* placeholder looks like the label it replaces (a11y: #222 / #0539ad) */
+.loc .pn-opt__text::placeholder {
+    color: inherit;
+    font-weight: 600;
+    opacity: 1;
 }
 
-.pn-opt__text::placeholder {
-    color: #666;
-    font-weight: 400;
-}
-
-.pn-opt__text:focus {
+.loc .pn-opt__text:focus {
     outline: none;
 }
 
-.pn-opt__text:focus-visible {
-    outline: 2px solid var(--loc-focus);
-    outline-offset: 1px;
+.pn-opt--custom:has(.pn-opt__input:checked) .pn-opt__field {
+    color: #0539ad;
 }
 
-.pn-opt__text[aria-invalid="true"] {
+/* chosen custom tile is an input: plain white, not the selected-row gradient
+   (desktop and mobile) */
+.pn-opt.pn-opt--custom:has(.pn-opt__input:checked) {
+    background: #fff;
+}
+
+/* typing focus shows on the whole tile */
+.pn-opt--custom:has(.pn-opt__text:focus-visible) {
+    outline: 2px solid var(--loc-focus);
+    outline-offset: 2px;
+}
+
+.pn-opt--custom:has(.pn-opt__text[aria-invalid="true"]) {
     border-color: #b3261e;
 }
 
@@ -3359,8 +3581,9 @@
 }
 
 /* Action bar (Figma: #fef3ff -> #e5f0ff, 1px #a5bce7, 0 0 22 #000 @33%;
-   two 300x55 buttons 15px apart; Regular 12 #222 note). Not sticky: the
-   site shell's `overflow-x: hidden` on <html>/<body> disables sticky. */
+   two 300x55 buttons 15px apart; Regular 12 #222 note). CSS sticky can't be
+   used (the site shell's `overflow-x: hidden` disables it), so JS pins the
+   bar with `.is-fixed` while its place is below the screen. */
 .pn-bar {
     position: relative;
     margin: 23px -29px 0 -32px;
@@ -3369,6 +3592,31 @@
     text-align: center;
     background: linear-gradient(90deg, #fef3ff 0%, #e5f0ff 100%);
     box-shadow: 0 0 22px rgba(0, 0, 0, 0.33);
+}
+
+/* The spacer (added by JS) holds the bar's place, with the bar's own margins,
+   so the pinned bar keeps the same left edge and width as in the page. */
+.pn-bar-spacer {
+    margin: 23px -29px 0 -32px;
+}
+
+.pn-bar-spacer + .pn-bar:not(.is-fixed) {
+    margin-top: 0;
+}
+
+/* pinned to the bottom of the screen while scrolling; JS sets left/width
+   on desktop so it lines up with the content column */
+.pn-bar.is-fixed {
+    position: fixed;
+    bottom: 0;
+    z-index: 90;
+    margin: 0;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+/* WCAG 2.4.11: keep keyboard focus clear of the pinned bar */
+html:has(.pn-bar.is-fixed) {
+    scroll-padding-bottom: 150px;
 }
 
 .pn-bar__actions {
@@ -3604,45 +3852,13 @@
         color: #0051d4;
     }
 
-    .pn-opt--custom {
-        grid-template-columns: 38px minmax(0, 1fr);
-    }
-
-    .pn-opt--custom .pn-opt__field {
-        grid-column: 2;
-        padding: 0 12px 8px;
-    }
-
     /* Figma mobile: no amount on the custom row */
     .pn-opt--custom .pn-opt__max {
         display: none;
     }
 
-    /* chosen: label keeps its 42px row, the field gets its own row below */
-    .pn-opt--custom:has(.pn-opt__input:checked) {
-        grid-template-rows: 40px auto;
-        align-content: start;
-    }
-
-    .pn-opt--custom .pn-opt__radio,
-    .pn-opt--custom .pn-opt__label {
-        grid-row: 1;
-        align-self: stretch;
-        display: flex;
-        align-items: center;
-    }
-
     .pn-opt--custom:has(.pn-opt__input:checked) .pn-opt__field {
-        grid-row: 2;
-        padding: 0 12px 10px 0;
-    }
-
-    .pn-opt--custom .pn-opt__text {
-        height: 34px;
-    }
-
-    .pn-opt__text {
-        width: 100%;
+        color: #0051d4;
     }
 
     /* bar: Proceed 190x41 + Cancel 138x42, 10px apart; Regular 10 note */
@@ -3673,34 +3889,26 @@
         left: 0;
         z-index: 0;
         height: 481px;
-        border-radius: 0 0 11px 11px;
         background: linear-gradient(90deg, #fef3ff 0%, #e5f0ff 100%);
-        box-shadow: 0 -3px 27px rgba(0, 0, 0, 0.26);
+        /* fade the panel's lower part into the white page: no visible edge */
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
         pointer-events: none;
     }
 
-    /* pinned to the bottom of the screen while scrolling (set by JS) */
+    /* pinned bar spans the full screen width on mobile */
     .pn-bar.is-fixed {
-        position: fixed;
         right: 0;
-        bottom: 0;
         left: 0;
-        z-index: 90;
-        margin: 0;
         padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* WCAG 2.4.11: keep keyboard focus clear of the pinned bar */
     html:has(.pn-bar.is-fixed) {
         scroll-padding-bottom: 120px;
     }
 
     .pn-bar-spacer {
-        margin-top: 32px;
-    }
-
-    .pn-bar-spacer + .pn-bar:not(.is-fixed) {
-        margin-top: 0;
+        margin: 32px -16px 0;
     }
 
     .pn-bar__actions {
@@ -3722,5 +3930,239 @@
 @media (prefers-reduced-motion: reduce) {
     .pn-acct__card {
         transition: none;
+    }
+}
+
+/* ##########################################################################
+   OVERLAP GUARDS (all pages)
+   Long text wraps onto a second line instead of running into its neighbour,
+   whatever the screen width or the user's font rendering.
+   ########################################################################## */
+
+/* Loan detail facts (Figma: every label and value on one line).
+   Desktop: columns sized to their content; when the summary card is too
+   narrow for two columns side by side, they stack into one column. */
+@media (min-width: 768px) {
+    .ld-info {
+        container: ldinfo / inline-size;
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .ld-facts {
+        grid-template-columns: minmax(max-content, 171px) max-content;
+        column-gap: 16px;
+    }
+
+    /* two one-line columns need ~282px; below that, stack them */
+    @container ldinfo (max-width: 283px) {
+        .ld-facts {
+            grid-template-columns: max-content;
+        }
+    }
+}
+
+/* very small phones: values may wrap inside their column */
+@media (max-width: 359px) {
+    .ld-facts dt,
+    .ld-facts dd {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .ld-facts .loan__meta-item > :not(.loan__icon) {
+        min-width: 0;
+    }
+}
+
+/* Loan cards: "Virtual Card Number •••• 3456" may wrap; the number stays whole
+   and never runs under "View Statement" or the status badge */
+.loc .loan__vcn {
+    white-space: normal;
+}
+
+.loc .loan__dots,
+.loc .loan__vcn strong,
+.loc .loan--closed .loan__mask {
+    white-space: nowrap;
+}
+
+.loc .loan__top {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/* Pay Now: option label shrinks / wraps before it reaches the amount */
+.pn-opt__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Home (very small phones): the ribbon's second line may wrap */
+@media (max-width: 359px) {
+    .cc-mpane .cc-offer__sub {
+        white-space: normal;
+    }
+}
+
+/* Loan cards in a narrow column (tablet): cards with an OVERDUE / PAID tag
+   stack amount and due chip too, like the others */
+@media (min-width: 768px) {
+    @container loc (max-width: 600px) {
+        .loc .loan__emi-head:has(.loan__flag) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "label"
+                "amt"
+                "due";
+            row-gap: 6px;
+        }
+    }
+}
+
+/* Loan cards on desktop: the details column is never narrower than its text
+   ("Principal Availed" + icon), the other two share the rest in Figma's
+   181 : 330 : 200 proportion. */
+@media (min-width: 768px) {
+    @container loc (min-width: 601px) {
+        .loc .loan:not(.loan--closed) .loan__body {
+            grid-template-columns:
+                minmax(max-content, 25.5fr)
+                minmax(0, 50fr)
+                minmax(max-content, 28.1fr);
+        }
+
+        /* 2px less side padding than Figma (19) so the amount and the due
+           chip still fit side by side in the narrower site layout */
+        .loc .loan:not(.loan--closed) .loan__emi {
+            padding-right: 17px;
+            padding-left: 17px;
+        }
+    }
+
+    /* EMI column too narrow for amount + due chip side by side: the chip
+       drops under the amount */
+    .loc .loan:not(.loan--closed) .loan__emi {
+        container: loanemi / inline-size;
+    }
+
+    /* amount (~94) + 8 + chip (156) = 258px */
+    @container loanemi (max-width: 257px) {
+        .loc .loan__emi-head,
+        .loc .loan__emi-head:has(.loan__flag) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "label"
+                "amt"
+                "due";
+            row-gap: 6px;
+        }
+
+        .loc .loan__due {
+            justify-self: start;
+        }
+    }
+}
+
+/* ##########################################################################
+   HOME: "Last Payment" / "Current Outstanding" tiles — mobile (<= 767px)
+   Each half of the box shows its icon on the left and the label above the
+   value on the right (mobile design). Desktop is unchanged. Scoped to
+   .dashboard-small-blocks-wrap; `!important` only where the site's main.css
+   already uses it (.text-sm / .text-lg / .mb-* utilities).
+   ########################################################################## */
+@media (max-width: 767px) {
+    .dashboard-small-blocks-wrap .dashboard-small-blocks {
+        flex-wrap: nowrap;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-blocks .dashboard-small-block {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 10px;
+        align-items: center;
+        align-content: center;
+        min-height: 60px;
+        margin-bottom: 0 !important;
+        padding: 11px 12px;
+        text-align: left;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-block .dashboard-small-block-icon {
+        grid-row: 1 / span 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 !important;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-block-icon img {
+        width: 26px;
+        max-width: none;
+        height: 26px;
+        object-fit: contain;
+    }
+
+    /* label: Regular 13 grey, with a colon as in the design (#666 = 5.7:1) */
+    .dashboard-small-blocks-wrap .dashboard-small-block .dashboard-small-block-title {
+        grid-column: 2;
+        margin: 0 0 2px !important;
+        font-size: 13px !important;
+        line-height: 16px;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-block .dashboard-small-block-title::after {
+        content: ":";
+    }
+
+    /* value: SemiBold 16 */
+    .dashboard-small-blocks-wrap .dashboard-small-block .dashboard-small-block-title + div {
+        grid-column: 2;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        line-height: 20px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* very small phones: a little tighter so long amounts still fit */
+@media (max-width: 359px) {
+    .dashboard-small-blocks-wrap .dashboard-small-blocks .dashboard-small-block {
+        grid-template-columns: 22px minmax(0, 1fr);
+        column-gap: 7px;
+        padding: 10px 8px;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-block-icon img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dashboard-small-blocks-wrap .dashboard-small-block .dashboard-small-block-title + div {
+        font-size: 14px !important;
+    }
+}
+
+/* ##########################################################################
+   HOME: equal side gaps (desktop / tablet)
+   The sections under the card panel (nudge, Last Payment, Recent
+   Transactions, Rewards …) get the same left/right inset as the panel's
+   content (.cc-dash__panel: 33px desktop, 24px tablet), so every block
+   lines up with the card. Scoped to .dashoboard-wrap (this page only);
+   the panel's own section (.p-0) is left alone. Mobile is unchanged.
+   ########################################################################## */
+@media (min-width: 992px) {
+    .dashoboard-wrap .main-wrap.my-profile:not(.p-0) {
+        padding-right: 33px;
+        padding-left: 33px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .dashoboard-wrap .main-wrap.my-profile:not(.p-0) {
+        padding-right: 24px;
+        padding-left: 24px;
     }
 }

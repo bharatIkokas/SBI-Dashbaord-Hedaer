@@ -18,119 +18,86 @@
     }
 
     /* ----------------------------------------------------------------------
-       Sample data (replace with backend / admin-panel data)
+       Card content
+       The cards are written in index.html, inside
+       <template data-cc-cards> (one <div data-cc-card> per card).
+       A backend can still pass window.CC_DASHBOARD_DATA instead.
        ---------------------------------------------------------------------- */
-    // Default foreground artwork. Each card can set its own `pattern`
-    // ({ desktop, mobile } image paths); all sample cards use this one for now.
+    // Used when a card block leaves out its logo / artwork paths.
     var DEFAULT_PATTERN = {
         desktop: 'img/dashboard/desktop-card-forground-transparent-img.png',
         mobile: 'img/dashboard/mobile-card-forground-transparent-img.png'
     };
 
-    // Card logo image (same asset on every card for now; per-card `logo` overrides it).
     var DEFAULT_LOGO = 'img/dashboard/desktop-card-forground-logo.png';
 
+    // Fallback for the combined limit when neither the backend nor the HTML
+    // gives one (the HTML values in [data-cc-limit-*] normally win).
     var SAMPLE_DATA = {
-        combinedLimit: {
-            total: 300000,
-            available: 150000,
-            utilized: 150000
-        },
-        cards: [
-            {
-                id: 'card-1',
-                name: 'SimplyCLICK',
-                logo: DEFAULT_LOGO,
-                last4: '8263',
-                pattern: DEFAULT_PATTERN,
-                // Figma: desktop 137deg 3-stop gradient, mobile solid #93545a
-                gradient: ['#7e4349 0%', '#905157 52%', '#a66369 100%'],
-                gradientAngle: 137,
-                mobileColor: '#93545a',
-                // a11y: the light end (#a66369) leaves #b5efff at 3.6:1
-                linkColor: '#ffffff',
-                limitUtilized: 5550,
-                cardLimit: 300000,
-                modifyLimitUrl: 'card-spends-and-transactions/index.html',
-                minDue: 2438,
-                totalDue: 34116.81,
-                totalDueInfo: 'This particular amount includes the amount from the balance transfer booking.',
-                remainingDue: 32438,
-                dueDate: '2026-10-23',
-                statementDate: '2023-09-25',
-                statementUrl: '#',
-                payEmiUrl: '#',
-                payNowUrl: 'pay-now.html?pay=card-total-due',
-                offer: {
-                    highlight: 'Avail Now:',
-                    text: 'Loan on Your Credit Card.',
-                    sub: 'Explore exclusive credit card loan offers.',
-                    cta: 'Avail Now',
-                    url: 'loan-on-card.html'
-                }
-            },
-            {
-                id: 'card-2',
-                name: 'SBI Card ELITE',
-                logo: DEFAULT_LOGO,
-                last4: '5678',
-                pattern: DEFAULT_PATTERN,
-                gradient: ['#3a3a3a', '#111111'],
-                gradientAngle: 150,
-                limitUtilized: 42500,
-                cardLimit: 300000,
-                modifyLimitUrl: 'card-spends-and-transactions/index.html',
-                minDue: 4120,
-                totalDue: 58210.4,
-                totalDueInfo: 'This particular amount includes the amount from the balance transfer booking.',
-                remainingDue: 54090.4,
-                dueDate: '2026-10-28',
-                statementDate: '2023-09-30',
-                statementUrl: '#',
-                payEmiUrl: '#',
-                payNowUrl: 'pay-now.html?pay=card-total-due',
-                offer: {
-                    highlight: '',
-                    text: 'Manage Your Credit Card Loans',
-                    sub: '',
-                    cta: 'Manage',
-                    url: 'loan-on-card.html'
-                }
-            },
-            {
-                id: 'card-3',
-                name: 'SBI Card PRIME',
-                logo: DEFAULT_LOGO,
-                last4: '4417',
-                pattern: DEFAULT_PATTERN,
-                gradient: ['#2a62c0', '#16337e'],
-                gradientAngle: 155,
-                limitUtilized: 18320,
-                cardLimit: 300000,
-                modifyLimitUrl: 'card-spends-and-transactions/index.html',
-                minDue: 1250,
-                totalDue: 18320,
-                totalDueInfo: 'This particular amount includes the amount from the balance transfer booking.',
-                remainingDue: 17070,
-                dueDate: '2026-11-02',
-                statementDate: '2023-10-05',
-                statementUrl: '#',
-                payEmiUrl: '#',
-                payNowUrl: 'pay-now.html?pay=card-total-due',
-                offer: {
-                    highlight: 'Avail Now:',
-                    text: 'Loan on Your Credit Card.',
-                    sub: 'Explore exclusive credit card loan offers.',
-                    cta: 'Avail Now',
-                    url: 'loan-on-card.html'
-                }
-            }
-        ]
+        combinedLimit: { total: 300000, available: 150000, utilized: 150000 }
     };
+
+    /** Reads the card blocks written in the HTML into card objects. */
+    function readCardsFromHtml() {
+        var tpl = root.querySelector('template[data-cc-cards]');
+        var scope = tpl && (tpl.content || tpl);
+        if (!scope) { return []; }
+
+        var text = function (box, name) {
+            var n = box.querySelector('[data-field="' + name + '"]');
+            return n ? n.textContent.replace(/\s+/g, ' ').trim() : '';
+        };
+        var link = function (box, name) {
+            var n = box.querySelector('[data-field="' + name + '"]');
+            return n ? (n.getAttribute('href') || '#') : '#';
+        };
+
+        return Array.prototype.map.call(scope.querySelectorAll('[data-cc-card]'), function (box) {
+            var offerBox = box.querySelector('[data-field="offer"]');
+            var gradient = (box.getAttribute('data-gradient') || '')
+                .split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+            return {
+                id: box.getAttribute('data-cc-card'),
+                // extra classes on the block (e.g. cc-card--light) go onto the card
+                className: (box.getAttribute('class') || '').trim(),
+                name: text(box, 'name'),
+                last4: text(box, 'last4'),
+                logo: box.getAttribute('data-logo') || DEFAULT_LOGO,
+                pattern: {
+                    desktop: box.getAttribute('data-pattern-desktop') || DEFAULT_PATTERN.desktop,
+                    mobile: box.getAttribute('data-pattern-mobile') || DEFAULT_PATTERN.mobile
+                },
+                gradient: gradient,
+                gradientAngle: box.getAttribute('data-gradient-angle'),
+                mobileColor: box.getAttribute('data-mobile-color') || '',
+                linkColor: box.getAttribute('data-link-color') || '',
+                limitUtilized: text(box, 'limitUtilized'),
+                cardLimit: text(box, 'cardLimit'),
+                modifyLimitUrl: link(box, 'modifyLimitUrl'),
+                minDue: text(box, 'minDue'),
+                totalDue: text(box, 'totalDue'),
+                totalDueInfo: text(box, 'totalDueInfo'),
+                remainingDue: text(box, 'remainingDue'),
+                dueDate: text(box, 'dueDate'),
+                statementDate: text(box, 'statementDate'),
+                statementUrl: link(box, 'statementUrl'),
+                payEmiUrl: link(box, 'payEmiUrl'),
+                payNowUrl: link(box, 'payNowUrl'),
+                offer: offerBox ? {
+                    highlight: text(offerBox, 'highlight'),
+                    text: text(offerBox, 'text'),
+                    sub: text(offerBox, 'sub'),
+                    cta: text(offerBox, 'cta'),
+                    url: link(offerBox, 'url')
+                } : null
+            };
+        });
+    }
 
     var DATA = (window.CC_DASHBOARD_DATA && Array.isArray(window.CC_DASHBOARD_DATA.cards))
         ? window.CC_DASHBOARD_DATA
-        : SAMPLE_DATA;
+        : { cards: readCardsFromHtml() };
 
     var CARDS = DATA.cards.filter(function (c) { return c && c.id; });
     if (!CARDS.length) {
@@ -289,6 +256,11 @@
        ---------------------------------------------------------------------- */
     function renderCard(card, view) {
         var c = el('div', 'cc-card');
+        if (card.className) {
+            String(card.className).split(/\s+/).forEach(function (cls) {
+                if (/^[a-zA-Z][\w-]*$/.test(cls)) { c.classList.add(cls); }
+            });
+        }
         applyGradient(c, card);
 
         var heading = el('h3', 'cc-sr-only', cardLabel(card));
@@ -852,6 +824,8 @@
         var trigger = wrap && $('.cc-select__trigger', wrap);
         var list = wrap && $('[data-cc-select-list]', wrap);
         var current = wrap && $('[data-cc-select-current]', wrap);
+        // visible card name + masked number (shown in the mobile bar)
+        var currentCard = wrap && $('[data-cc-select-card]', wrap);
         var options = [];
         var open = false;
         var activeIdx = 0;
@@ -897,6 +871,7 @@
         function sync(i) {
             options.forEach(function (o, k) { o.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
             if (current) { current.textContent = ', ' + cardLabel(CARDS[i]); }
+            if (currentCard) { currentCard.textContent = CARDS[i].name + ': XXXX XXXX XXXX ' + CARDS[i].last4; }
         }
 
         function openList(focusIdx) {
@@ -1487,7 +1462,7 @@
    - One radio group (name="payOption") across loans and the credit card.
    - Highlights the account that holds the checked option ("Select" column).
    - The decorative "Select" circle picks that account's first option.
-   - "Enter Custom Amount" enables its field; validated on submit.
+   - "Enter Custom Amount": once chosen the tile becomes the amount field; validated on submit.
    ########################################################################## */
 (function () {
     'use strict';
@@ -1546,7 +1521,6 @@
     radios.forEach(function (r) {
         r.addEventListener('change', function () {
             sync();
-            if (r === customRadio && amountInput) { amountInput.focus(); }
         });
     });
 
@@ -1563,13 +1537,25 @@
         });
     });
 
-    // Custom row: clicking anywhere on it (including the disabled field) selects it.
+    // Custom row: clicking anywhere on it (including the disabled field) selects
+    // it. A mouse / touch pick also puts the cursor in the amount field; a
+    // keyboard pick (arrow keys / Space, which fire no pointerdown) leaves focus
+    // on the radio, so arrowing through the options isn't interrupted
+    // (WCAG 3.2.2). Keyboard users reach the field with Tab.
     if (customRow && customRadio) {
+        var pointerPick = false;
+        customRow.addEventListener('pointerdown', function () { pointerPick = true; });
         customRow.addEventListener('click', function (e) {
+            var byPointer = pointerPick;
+            pointerPick = false;
             if (e.target === amountInput && !amountInput.disabled) { return; }
             if (!customRadio.checked) {
                 customRadio.checked = true;
                 customRadio.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            if (byPointer && amountInput) {
+                // after the label's own default action (which may focus the radio)
+                setTimeout(function () { amountInput.focus(); }, 0);
             }
         });
     }
@@ -1657,9 +1643,11 @@
     preselectFromUrl();
     sync();
 
-    /* Mobile: keep the Proceed / Cancel bar fixed to the bottom of the screen
-       until the page scrolls to its own place above the footer. A spacer holds
-       that place, so the page doesn't jump when the bar is pinned. */
+    /* Desktop and mobile: keep the Proceed / Cancel bar fixed to the bottom of
+       the screen until the page scrolls to its own place above the footer. A
+       spacer holds that place, so the page doesn't jump when the bar is pinned.
+       On desktop the pinned bar takes the spacer's left edge and width, so it
+       stays over the content column (not the sidebar). */
     (function pinBar() {
         var bar = root.querySelector('.pn-bar');
         var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
@@ -1673,8 +1661,16 @@
         var below = false;
 
         function update() {
-            var pin = mq.matches && below;
+            var pin = below;
             spacer.style.height = pin ? bar.offsetHeight + 'px' : '';
+            if (pin && !mq.matches) {
+                var r = spacer.getBoundingClientRect();
+                bar.style.left = r.left + 'px';
+                bar.style.width = r.width + 'px';
+            } else {
+                bar.style.left = '';
+                bar.style.width = '';
+            }
             bar.classList.toggle('is-fixed', pin);
         }
 

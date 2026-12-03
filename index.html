@@ -34,7 +34,7 @@
     <!-- Open Sans Condensed (75% width) for the dashboard section; normal-width Open Sans is loaded above -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75,600;75,700&amp;display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261203-13">
 
     <script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
 
@@ -1715,6 +1715,143 @@
                             <h2 id="ccDashTitle" class="cc-sr-only">Credit card payment summary</h2>
                             <p class="cc-sr-only" aria-live="polite" aria-atomic="true" data-cc-live></p>
 
+                            <!-- ==================================================================
+                                 CARD CONTENT: edit the cards here (add, remove or reorder blocks).
+                                 js/dashboard.js reads these blocks and builds the desktop card,
+                                 the mobile card, the payment summary and the "Select Card" list.
+                                 - Amounts: write them as shown (e.g. &#8377; 2,438); the limit line
+                                   is built as "limitUtilized (of cardLimit)".
+                                 - Dates: write them exactly as they should appear.
+                                 - Colours: data-gradient = colour stops, data-gradient-angle in deg,
+                                   data-mobile-color = flat colour on mobile (optional),
+                                   data-link-color = "Modify Spend Limit" colour (optional).
+                                   - Light card (e.g. gold): add class="cc-card--light" to the card's
+                                     <div data-cc-card> and its text turns black, as in the design.
+                                 <template> is never displayed by the browser.
+                                 ================================================================== -->
+                            <template data-cc-cards>
+                                <div data-cc-card="card-1"
+                                    data-gradient="#7e4349 0%, #905157 52%, #a66369 100%"
+                                    data-gradient-angle="137"
+                                    data-mobile-color="#93545a"
+                                    data-logo="img/dashboard/desktop-card-forground-logo.png"
+                                    data-pattern-desktop="img/dashboard/desktop-card-forground-transparent-img.png"
+                                    data-pattern-mobile="img/dashboard/mobile-card-forground-transparent-img.png">
+                                    <span data-field="name">SimplyCLICK</span>
+                                    <span data-field="last4">8263</span>
+                                    <span data-field="limitUtilized">&#8377;5,550.00</span>
+                                    <span data-field="cardLimit">&#8377;3,00,000</span>
+                                    <a data-field="modifyLimitUrl" href="card-spends-and-transactions/index.html"></a>
+                                    <span data-field="minDue">&#8377; 2,438</span>
+                                    <span data-field="totalDue">&#8377; 34,116.81</span>
+                                    <span data-field="totalDueInfo">This particular amount includes the amount from the balance transfer booking.</span>
+                                    <span data-field="remainingDue">&#8377; 32,438</span>
+                                    <span data-field="dueDate">23 Oct 2026</span>
+                                    <span data-field="statementDate">25-Sep-2023</span>
+                                    <a data-field="statementUrl" href="#"></a>
+                                    <a data-field="payEmiUrl" href="#"></a>
+                                    <a data-field="payNowUrl" href="pay-now.html?pay=card-total-due"></a>
+                                    <!-- green offer ribbon under the card (leave "sub" / "highlight" empty if not needed) -->
+                                    <div data-field="offer">
+                                        <span data-field="highlight">Avail Now:</span>
+                                        <span data-field="text">Loan on Your Credit Card.</span>
+                                        <span data-field="sub">Explore exclusive credit card loan offers.</span>
+                                        <span data-field="cta">Avail Now</span>
+                                        <a data-field="url" href="#"></a>
+                                    </div>
+                                </div>
+
+                                <div data-cc-card="card-2"
+                                    data-gradient="#000 3.41%, #404142 51.45%, #222 95.08%"
+                                    data-gradient-angle="102"
+                                    data-logo="img/dashboard/elite-logo.png"
+                                    data-pattern-desktop="img/dashboard/elite-desktop-overlap-img.png"
+                                    data-pattern-mobile="img/dashboard/elite-mobile-overlap-img.png">
+                                    <span data-field="name">SBI Card ELITE</span>
+                                    <span data-field="last4">5678</span>
+                                    <span data-field="limitUtilized">&#8377;42,500.00</span>
+                                    <span data-field="cardLimit">&#8377;3,00,000</span>
+                                    <a data-field="modifyLimitUrl" href="card-spends-and-transactions/index.html"></a>
+                                    <span data-field="minDue">&#8377; 4,120</span>
+                                    <span data-field="totalDue">&#8377; 58,210.40</span>
+                                    <span data-field="totalDueInfo">This particular amount includes the amount from the balance transfer booking.</span>
+                                    <span data-field="remainingDue">&#8377; 54,090.40</span>
+                                    <span data-field="dueDate">28 Oct 2026</span>
+                                    <span data-field="statementDate">30-Sep-2023</span>
+                                    <a data-field="statementUrl" href="#"></a>
+                                    <a data-field="payEmiUrl" href="#"></a>
+                                    <a data-field="payNowUrl" href="pay-now.html?pay=card-total-due"></a>
+                                    <!-- green offer ribbon under the card (leave "sub" / "highlight" empty if not needed) -->
+                                    <div data-field="offer">
+                                        <span data-field="highlight"></span>
+                                        <span data-field="text">Manage Your Credit Card Loans</span>
+                                        <span data-field="sub"></span>
+                                        <span data-field="cta">Manage</span>
+                                        <a data-field="url" href="loan-on-card.html"></a>
+                                    </div>
+                                </div>
+
+                                <div class="cc-card--light" data-cc-card="card-3"
+                                    data-gradient="#CBAA6B 3.41%, #EACA91 51.89%, #FFEAC7 95.08%"
+                                    data-gradient-angle="102"
+                                    data-logo="img/dashboard/miles-logo.png"
+                                    data-pattern-desktop="img/dashboard/miles-desktop-overlap-img.png"
+                                    data-pattern-mobile="img/dashboard/miles-mobile-overlap-img.png">
+                                    <span data-field="name">SBI Card Miles</span>
+                                    <span data-field="last4">4417</span>
+                                    <span data-field="limitUtilized">&#8377;18,320.00</span>
+                                    <span data-field="cardLimit">&#8377;3,00,000</span>
+                                    <a data-field="modifyLimitUrl" href="card-spends-and-transactions/index.html"></a>
+                                    <span data-field="minDue">&#8377; 1,255</span>
+                                    <span data-field="totalDue">&#8377; 18,328</span>
+                                    <span data-field="totalDueInfo">This particular amount includes the amount from the balance transfer booking.</span>
+                                    <span data-field="remainingDue">&#8377; 17,070</span>
+                                    <span data-field="dueDate">02 Nov 2026</span>
+                                    <span data-field="statementDate">05-Oct-2023</span>
+                                    <a data-field="statementUrl" href="#"></a>
+                                    <a data-field="payEmiUrl" href="#"></a>
+                                    <a data-field="payNowUrl" href="pay-now.html?pay=card-total-due"></a>
+                                    <!-- green offer ribbon under the card (leave "sub" / "highlight" empty if not needed) -->
+                                    <div data-field="offer">
+                                        <span data-field="highlight">Avail Now:</span>
+                                        <span data-field="text">Loan on Your Credit Card.</span>
+                                        <span data-field="sub">Explore exclusive credit card loan offers.</span>
+                                        <span data-field="cta">Avail Now</span>
+                                        <a data-field="url" href="#"></a>
+                                    </div>
+                                </div>
+
+                                <div class="cc-card--light" data-cc-card="card-4"
+                                    data-gradient="#FFF 3.41%, #FFF 51.45%, #FFF 95.08%"
+                                    data-gradient-angle="102"
+                                    data-logo="img/dashboard/google-flex-logo.png"
+                                    data-pattern-desktop="img/dashboard/google-flex-desktop-overlap-img.png"
+                                    data-pattern-mobile="img/dashboard/google-flex-mobile-overlap-img.png">
+                                    <span data-field="name">SBI Card Miles</span>
+                                    <span data-field="last4">4417</span>
+                                    <span data-field="limitUtilized">&#8377;18,320.00</span>
+                                    <span data-field="cardLimit">&#8377;3,00,000</span>
+                                    <a data-field="modifyLimitUrl" href="card-spends-and-transactions/index.html"></a>
+                                    <span data-field="minDue">&#8377; 1,250</span>
+                                    <span data-field="totalDue">&#8377; 18,320</span>
+                                    <span data-field="totalDueInfo">This particular amount includes the amount from the balance transfer booking.</span>
+                                    <span data-field="remainingDue">&#8377; 17,070</span>
+                                    <span data-field="dueDate">02 Nov 2026</span>
+                                    <span data-field="statementDate">05-Oct-2023</span>
+                                    <a data-field="statementUrl" href="#"></a>
+                                    <a data-field="payEmiUrl" href="#"></a>
+                                    <a data-field="payNowUrl" href="pay-now.html?pay=card-total-due"></a>
+                                    <!-- green offer ribbon under the card (leave "sub" / "highlight" empty if not needed) -->
+                                    <div data-field="offer">
+                                        <span data-field="highlight">Avail Now:</span>
+                                        <span data-field="text">Loan on Your Credit Card.</span>
+                                        <span data-field="sub">Explore exclusive credit card loan offers.</span>
+                                        <span data-field="cta">Avail Now</span>
+                                        <a data-field="url" href="#"></a>
+                                    </div>
+                                </div>
+                            </template>
+
                             <div class="cc-dash__panel">
                                 <div class="cc-dash__topbar">
                                     <!-- Custom "Select Card" dropdown (fixed + revealed on upward scroll on mobile) -->
@@ -1722,7 +1859,7 @@
                                         <div class="cc-select__inner">
                                             <button type="button" class="cc-select__trigger" id="ccSelectTrigger"
                                                 aria-haspopup="listbox" aria-expanded="false" aria-controls="ccSelectList">
-                                                <span class="cc-select__value">Select Card</span>
+                                                <span class="cc-select__value"><span class="cc-select__label">Select Card</span><span class="cc-select__card" aria-hidden="true" data-cc-select-card></span></span>
                                                 <span class="cc-sr-only" data-cc-select-current></span>
                                                 <span class="cc-select__icon" aria-hidden="true">
                                                     <svg width="10" height="6" viewBox="0 0 10 6" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1760,7 +1897,7 @@
                                 <!-- Desktop / tablet: synchronised card + content Swipers -->
                                 <div class="cc-desk" data-cc-desktop>
                                     <button type="button" class="cc-nav cc-nav--prev" data-cc-prev aria-controls="ccDeskCards ccDeskContent">
-                                        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M6.25 1.5 1.75 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                         <span class="cc-sr-only">Previous card</span>
                                     </button>
                                     <div class="cc-desk__cards swiper" id="ccDeskCards" data-cc-desk-cards>
@@ -1774,7 +1911,7 @@
                                         </div>
                                     </div>
                                     <button type="button" class="cc-nav cc-nav--next" data-cc-next aria-controls="ccDeskCards ccDeskContent">
-                                        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.75 1.5 6.25 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                         <span class="cc-sr-only">Next card</span>
                                     </button>
                                 </div>
@@ -1785,12 +1922,12 @@
                                         <!-- Arrows sit on the card edges, same as desktop -->
                                         <div class="cc-mob__cardwrap">
                                             <button type="button" class="cc-nav cc-nav--prev" data-cc-prev aria-controls="ccMobStage">
-                                                <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M6.25 1.5 1.75 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                                 <span class="cc-sr-only">Previous card</span>
                                             </button>
                                             <div class="cc-mob__cards" data-cc-slot="mob-cards"></div>
                                             <button type="button" class="cc-nav cc-nav--next" data-cc-next aria-controls="ccMobStage">
-                                                <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.75 1.5 6.25 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                                 <span class="cc-sr-only">Next card</span>
                                             </button>
                                         </div>
@@ -3007,7 +3144,7 @@ setTimeout(() => {
     <script src="js/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="js/dashboard.js" defer></script>
+    <script src="js/dashboard.js?v=20261203-13" defer></script>
 
 
 
